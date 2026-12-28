@@ -55,15 +55,10 @@ footer{background:var(--card);border-top:1px solid var(--border);text-align:cent
 .fg input{width:100%;padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-family:'Cairo',sans-serif}
 .gbtn{width:100%;background:#fff;color:#222;border:1px solid #ddd;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Cairo',sans-serif;margin-top:10px}
 
-  .prayer-card{background:linear-gradient(135deg,#173f37,#244d63);border:1px solid var(--gold);border-radius:18px;padding:22px;margin:20px 0;box-shadow:var(--shadow);color:#fff}
-  .prayer-card h3{color:#f0d377;margin-bottom:5px}.prayer-card .hint{color:#d2e2dc}
-  .prayer-controls{display:flex;flex-wrap:wrap;align-items:end;gap:9px;margin:14px 0}.prayer-controls label{flex:1 1 190px;font-size:.88rem}.prayer-controls .inp{margin:3px 0 0;background:#153b31;color:white}
-  .prayer-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:16px 0}
-  .prayer-point{text-align:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:13px;padding:12px 4px;font-size:.88rem}
-  .prayer-point .icon{display:block;font-size:1.4rem}.prayer-point strong{display:block;color:#f0d377}.prayer-point.active{border:2px solid #a4e66a;background:rgba(164,230,106,.18)}
-  .prayer-next{font-size:1.05rem;font-weight:800;color:#d4ffad}.prayer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-  @media(max-width:640px){.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.prayer-card{padding:14px}}
-
+.socials a{transition:transform .2s;gap:9px}.socials a:hover{transform:translateY(-3px)}.socials svg{width:23px;height:23px;fill:currentColor}.socials .fb{color:#78b4ff}.socials .wa{color:#62e698}.socials .tg{color:#65c9fa}.socials .ig{color:#f4a0cb}
+.avatar{display:block;margin:0 auto 12px;width:88px;height:88px;object-fit:cover;border:3px solid var(--gold);border-radius:50%;background:var(--card2)}.avatar-mini{width:27px;height:27px;object-fit:cover;border-radius:50%;border:1px solid var(--gold);vertical-align:middle;margin-left:6px}.small-note{font-size:.82rem;color:var(--muted);margin:8px 0}
+.prayer-card{background:linear-gradient(135deg,#153b31,#254b62);border:1px solid var(--gold);border-radius:18px;padding:20px;margin:20px 0;color:#fff}.prayer-card h3{color:#f0d377}.prayer-card .small-note{color:#cbded7}.prayer-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:15px 0}.prayer-cell{background:#ffffff12;text-align:center;padding:12px 4px;border-radius:12px;border:1px solid #ffffff35;font-size:.85rem}.prayer-cell strong{display:block;color:#f0d377}.prayer-cell.active{background:#a4e66a33;border:2px solid #a4e66a}.prayer-next{color:#b6ff9b;font-weight:800;font-size:1.1rem}.prayer-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.prayer-controls label{flex:1 1 170px}.prayer-controls .inp{margin:0}.library-book{cursor:default}.library-book h4{color:var(--gold)}
+@media(max-width:650px){.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.prayer-card{padding:14px}}
 </style>
 </head>
 <body>
@@ -81,7 +76,8 @@ footer{background:var(--card);border-top:1px solid var(--border);text-align:cent
   <button class="tab" onclick="goTab('azkar',this)">📿 الأذكار</button>
   <button class="tab" onclick="goTab('quran',this)">📖 المصحف والتفسير</button>
   <button class="tab" onclick="goTab('hadith',this)">📚 مكتبة الحديث</button>
-  <button class="tab" onclick="goTab('dreams',this)">🌙 تفسير الأحلام</button>
+  <button class="tab" onclick="goTab('library',this)">📚 المكتبة الإسلامية</button>
+<button class="tab" onclick="goTab('dreams',this)">🌙 تفسير الأحلام</button>
   <button class="tab" onclick="goTab('index',this)">📑 فهرس الموقع</button>
 </nav>
 
@@ -108,7 +104,7 @@ footer{background:var(--card);border-top:1px solid var(--border);text-align:cent
 
   <div id="sec-azkar" class="sec">
     <div class="card">
-      <h3 style="color:var(--gold);margin-bottom:12px">📿 أقسام الأذكار والأدعية الشاملة</h3>
+      <h3 style="color:var(--gold);margin-bottom:12px">📿 الأذكار والأدعية بالترتيب</h3>
       <div class="grid" id="azCats"></div>
     </div>
     <div class="card" id="azView" style="display:none">
@@ -131,7 +127,7 @@ footer{background:var(--card);border-top:1px solid var(--border);text-align:cent
 
   <div id="sec-hadith" class="sec">
     <div class="card">
-      <h3 style="color:var(--gold);margin-bottom:12px">📚 كتب الحديث النبوي الشريف (مئات الأحاديث)</h3>
+      <h3 style="color:var(--gold);margin-bottom:12px">📚 كتب الحديث النبوي الشريف (أحاديث الكتاب)</h3>
       <div class="grid" id="hBooks"></div>
     </div>
     <div class="card" id="hView" style="display:none">
@@ -148,7 +144,8 @@ footer{background:var(--card);border-top:1px solid var(--border);text-align:cent
     </div>
   </div>
 
-  <div id="sec-dreams" class="sec">
+  <div id="sec-library" class="sec"><div class="card"><h2 style="color:var(--gold)">📚 المكتبة الإسلامية</h2><p class="small-note">سير الأنبياء والصحابة والسلف الصالح وفهرس كتب للقراءة. هذه مداخل تعريفية وليست نصوص الكتب الكاملة.</p><input id="libSearch" class="inp" placeholder="ابحث عن اسم أو كتاب" oninput="renderLibrary()"><div id="libCats" class="grid"></div></div><div class="card" id="libView" style="display:none"><h3 id="libTitle" style="color:var(--gold)"></h3><div id="libList"></div></div></div>
+<div id="sec-dreams" class="sec">
     <div class="card">
       <h3 style="color:var(--gold);margin-bottom:8px">🌙 موسوعة تفسير الأحلام</h3>
       <input type="text" class="inp" placeholder="ابحث عن رمز الحلم (القرآن، الكعبة، المطر، البحر، الذهب، الطيران، الزواج، العسل...)" oninput="filterDreams(this.value)">
@@ -163,17 +160,7 @@ footer{background:var(--card);border-top:1px solid var(--border);text-align:cent
     </div>
   </div>
 
-      <section class="prayer-card" id="prayerCard" aria-label="مواقيت الصلاة">
-      <h3>🕌 مواقيت الصلاة اليوم</h3><p class="hint" id="prayerPlace">القاهرة، مصر • الحساب وفق الهيئة المصرية العامة للمساحة</p>
-      <div class="prayer-next" id="prayerNext" aria-live="polite">جارٍ تحميل مواقيت الصلاة...</div>
-      <div class="prayer-grid" id="prayerGrid" aria-live="polite"></div>
-      <div class="prayer-controls">
-        <label>المدينة<input class="inp" id="prayerCity" value="Cairo" placeholder="مثال: Minya"></label>
-        <button class="btn btn-gold" type="button" onclick="loadPrayers('city')">🔎 عرض المواقيت</button>
-        <button class="btn" type="button" onclick="locatePrayers()">📍 موقعي الحالي</button>
-      </div>
-      <div class="prayer-bottom"><small id="prayerDate"></small><small>الأوقات تقريبية وقد تختلف عن توقيت المسجد المحلي.</small></div>
-    </section>
+  <section class="prayer-card" id="prayerCard"><h3>🕌 مواقيت الصلاة اليوم</h3><p class="small-note" id="prayerPlace">القاهرة، مصر • الهيئة المصرية العامة للمساحة</p><p class="prayer-next" id="prayerNext" aria-live="polite">جارٍ جلب المواقيت...</p><div class="prayer-grid" id="prayerGrid"></div><div class="prayer-controls"><label>المدينة<input class="inp" id="prayerCity" value="Cairo" placeholder="Minya"></label><button type="button" class="btn btn-gold" onclick="loadPrayers()">🔎 عرض المواقيت</button><button type="button" class="btn" onclick="locatePrayers()">📍 موقعي الحالي</button></div><p class="small-note" id="prayerDate"></p><p class="small-note">الأوقات تقريبية وقد تختلف عن توقيت المسجد المحلي.</p></section>
 <div class="daily">
     <div class="dcard"><h4>📖 آية اليوم</h4><p class="qf" id="dAyah" style="font-size:1.2rem"></p></div>
     <div class="dcard"><h4>📜 حديث اليوم</h4><p id="dHadith" style="font-size:.95rem"></p></div>
@@ -189,17 +176,17 @@ footer{background:var(--card);border-top:1px solid var(--border);text-align:cent
   <p class="qf" style="color:var(--gold);font-size:1.25rem;margin-bottom:8px">اللهم صل وسلم وبارك على نبينا محمد وعلى آله وصحبه أجمعين</p>
   <p style="color:var(--muted);font-size:.9rem">تابع صفحتنا على منصات التواصل الإجتماعي</p>
   <div class="socials">
-    <a href="https://www.facebook.com/26.mohamedsobhi" target="_blank">📘 فيسبوك</a>
-    <a href="https://wa.me/201062906883" target="_blank">💬 واتساب</a>
-    <a href="https://t.me/Muhammad_Sobhi" target="_blank">✈️ تليجرام</a>
-    <a href="https://www.instagram.com/mohamedsobhi.2/" target="_blank">📸 إنستجرام</a>
+    <a href="https://www.facebook.com/26.mohamedsobhi" target="_blank"><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.5-3.9 3.78-3.9 1.09 0 2.23.2 2.23.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg> فيسبوك</a>
+    <a href="https://wa.me/201062906883" target="_blank"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1l-.7.9c-.1.1-.2.2-.4.1-1.3-.6-2.2-1.4-2.9-2.6-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.4.5.2.9.4 1.3.5.5.2 1 .1 1.4.1.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z"/></svg> واتساب</a>
+    <a href="https://t.me/Muhammad_Sobhi" target="_blank"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.3 2.6 10.6c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.8c.2.6.1.8.8.8.5 0 .7-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8L23 4.8c.3-1.3-.5-1.9-1.6-1.5ZM8 13.3 18.9 6.5c.5-.3 1-.1.6.2l-9.3 8.4-.4 3.8L8 13.3Z"/></svg> تليجرام</a>
+    <a href="https://www.instagram.com/mohamedsobhi.2/" target="_blank"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/></svg> إنستجرام</a>
   </div>
-</footer>
+<p class="small-note">مصادر المواقيت: AlAdhan API • نصوص القرآن: AlQuran Cloud. بقية فهارس المكتبة تعريفية.</p></footer>
 
 <div class="modal" id="authModal">
   <div class="mbody">
     <h3 style="color:var(--gold);text-align:center;margin-bottom:12px">أنشئ حساب / تسجيل الدخول</h3>
-    <div class="fg"><label>الاسم الكامل</label><input type="text" id="uName" placeholder="اكتب اسمك"></div>
+    <img id="avatarPreview" class="avatar" alt="الصورة الشخصية" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23153b31'/%3E%3Ccircle cx='50' cy='36' r='19' fill='%23d4af37'/%3E%3Cellipse cx='50' cy='92' rx='36' ry='32' fill='%23d4af37'/%3E%3C/svg%3E"><div class="fg"><label for="uPhoto">📷 الصورة الشخصية</label><input id="uPhoto" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewPhoto(this)"><p class="small-note">تُحفظ في هذا المتصفح فقط، بحد أقصى 1 ميجابايت.</p><button type="button" class="btn" onclick="clearPhoto()">حذف الصورة</button></div><div class="fg"><label>الاسم الكامل</label><input type="text" id="uName" placeholder="اكتب اسمك"></div>
     <div class="fg"><label>تاريخ الميلاد</label><input type="date" id="uDob"></div>
     <div class="fg"><label>البريد الإلكتروني</label><input type="email" id="uEmail" placeholder="example@email.com"></div>
     <div class="fg"><label>كلمة المرور</label><input type="password" id="uPass" placeholder="••••••••"></div>
@@ -208,7 +195,7 @@ footer{background:var(--card);border-top:1px solid var(--border);text-align:cent
       <button class="btn" onclick="closeModal()">إغلاق</button>
     </div>
     <div style="text-align:center;margin:10px 0;color:var(--muted);font-size:.85rem">— أو —</div>
-    <button class="gbtn" onclick="googleSignIn()">🔵 المتابعة باستخدام حساب Google</button>
+    <button class="gbtn" onclick="googleSignIn()"><svg viewBox="0 0 48 48" width="23" height="23" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h13c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 31.9 47 24.6z"/><path fill="#FBBC05" d="M10.4 28.6A14 14 0 0 1 9.6 24c0-1.6.3-3.1.8-4.6l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.7-4.1-13.6-9.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg> المتابعة باستخدام حساب Google</button>
     <button class="btn" id="outBtn" style="width:100%;margin-top:10px;display:none;color:#ff7b7b" onclick="logoutAll()">تسجيل الخروج</button>
   </div>
 </div>
@@ -230,7 +217,7 @@ try {
   fbAuth.onAuthStateChanged(u => {
     if (u) {
       const saved = JSON.parse(localStorage.getItem('qUser') || '{}');
-      localStorage.setItem('qUser', JSON.stringify({ name: u.displayName || saved.name, email: u.email, dob: saved.dob || '' }));
+      localStorage.setItem('qUser', JSON.stringify({ name: u.displayName || saved.name, email: u.email, dob: saved.dob || '', photo:saved.photo || u.photoURL || '' }));
       renderUser();
     }
   });
@@ -243,13 +230,17 @@ function googleSignIn() {
     else alert('تعذر الدخول بجوجل: ' + err.message);
   });
 }
+const avatarDefault=document.getElementById('avatarPreview').src;
+let pendingPhoto=null;
+function previewPhoto(el){const f=el.files&&el.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>1024*1024){alert('اختار صورة JPG أو PNG أو WebP أقل من 1 ميجابايت');el.value='';return;}const reader=new FileReader();reader.onload=()=>{pendingPhoto=reader.result;document.getElementById('avatarPreview').src=pendingPhoto;};reader.readAsDataURL(f);}
+function clearPhoto(){pendingPhoto='';document.getElementById('avatarPreview').src=avatarDefault;document.getElementById('uPhoto').value='';}
 function saveLocalAcc() {
   const email = document.getElementById('uEmail').value.trim();
   const pass = document.getElementById('uPass').value.trim();
   const name = document.getElementById('uName').value.trim();
   const dob = document.getElementById('uDob').value;
   if (!email || !pass) { alert('أدخل البريد الإلكتروني وكلمة المرور'); return; }
-  localStorage.setItem('qUser', JSON.stringify({ name, dob, email }));
+  const old=JSON.parse(localStorage.getItem('qUser')||'{}');try{localStorage.setItem('qUser',JSON.stringify({name,dob,email,photo:pendingPhoto===null?(old.photo||''):pendingPhoto}));}catch(e){alert('الصورة كبيرة على مساحة التخزين، اختار صورة أصغر');return;}pendingPhoto=null;
   renderUser(); closeModal();
 }
 function logoutAll() {
@@ -261,13 +252,13 @@ function renderUser() {
   const u = JSON.parse(localStorage.getItem('qUser') || 'null');
   const btn = document.getElementById('authBtn');
   if (u && (u.name || u.email)) {
-    btn.textContent = '👤 ' + (u.name || u.email.split('@')[0]);
+    btn.textContent = '👤 ' + (u.name || u.email.split('@')[0]);if(u.photo){const img=document.createElement('img');img.src=u.photo;img.className='avatar-mini';img.alt='';btn.prepend(img);}document.getElementById('avatarPreview').src=u.photo||avatarDefault;
     document.getElementById('uName').value = u.name || '';
     document.getElementById('uDob').value = u.dob || '';
     document.getElementById('uEmail').value = u.email || '';
     document.getElementById('outBtn').style.display = 'block';
   } else {
-    btn.textContent = '👤 تسجيل الدخول';
+    btn.textContent = '👤 تسجيل الدخول';document.getElementById('avatarPreview').src=avatarDefault;
     document.getElementById('outBtn').style.display = 'none';
   }
 }
@@ -385,8 +376,17 @@ const localAzkar = {
   ]}
 };
 
+
+// بيانات الأذكار الموحّدة، دون تكرار الأقسام.
+localAzkar.morning={t:'أذكار الصباح',items:[{"z": "آية الكرسي (البقرة: 255)", "c": 1, "ref": "2:255"}, {"z": "سورة الإخلاص", "c": 3, "ref": "112:1-4"}, {"z": "سورة الفلق", "c": 3, "ref": "113:1-5"}, {"z": "سورة الناس", "c": 3, "ref": "114:1-6"}, {"z": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.", "c": 1}, {"z": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", "c": 1}, {"z": "رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.", "c": 3}, {"z": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.", "c": 4}, {"z": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.", "c": 1}, {"z": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ. (التوبة: 129)", "c": 7}, {"z": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", "c": 3}, {"z": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.", "c": 1}, {"z": "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.", "c": 1}, {"z": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.", "c": 3}, {"z": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ وَعَذَابِ الْقَبْرِ.", "c": 3}, {"z": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.", "c": 1}, {"z": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.", "c": 1}, {"z": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ، فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ.", "c": 1}, {"z": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.", "c": 1}, {"z": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", "c": 3}, {"z": "اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ.", "c": 3}, {"z": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.", "c": 1}, {"z": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ.", "c": 3}, {"z": "يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَلِعَظِيمِ سُلْطَانِكَ.", "c": 3}, {"z": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا.", "c": 1}, {"z": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ.", "c": 1}, {"z": "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ.", "c": 10}, {"z": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", "c": 100}, {"z": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", "c": 100}, {"z": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.", "c": 100}]};
+localAzkar.evening={t:'أذكار المساء',items:[{"z": "آية الكرسي (البقرة: 255)", "c": 1, "ref": "2:255"}, {"z": "سورة الإخلاص", "c": 3, "ref": "112:1-4"}, {"z": "سورة الفلق", "c": 3, "ref": "113:1-5"}, {"z": "سورة الناس", "c": 3, "ref": "114:1-6"}, {"z": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.", "c": 1}, {"z": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", "c": 1}, {"z": "رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.", "c": 3}, {"z": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.", "c": 4}, {"z": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.", "c": 1}, {"z": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ. (التوبة: 129)", "c": 7}, {"z": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", "c": 3}, {"z": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.", "c": 1}, {"z": "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.", "c": 1}, {"z": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.", "c": 3}, {"z": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ وَعَذَابِ الْقَبْرِ.", "c": 3}, {"z": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.", "c": 1}, {"z": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.", "c": 1}, {"z": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ، فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ.", "c": 1}, {"z": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.", "c": 1}, {"z": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", "c": 3}, {"z": "اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ.", "c": 3}, {"z": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.", "c": 1}, {"z": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ.", "c": 3}, {"z": "يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَلِعَظِيمِ سُلْطَانِكَ.", "c": 3}, {"z": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا.", "c": 1}, {"z": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ.", "c": 1}, {"z": "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ.", "c": 10}, {"z": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", "c": 100}, {"z": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", "c": 100}, {"z": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.", "c": 100}]};
+localAzkar.rizq_verses={t:'آيات قرآنية للرزق والتيسير',items:["28:24", "65:2", "65:3", "65:4", "65:7", "29:60", "11:6", "51:22", "62:10", "94:5", "94:6", "67:15", "34:39", "2:268", "3:37", "24:32", "42:19", "53:39", "20:25", "20:26", "20:27", "20:28", "20:114", "17:80", "2:201", "3:26", "3:27", "5:114", "18:10", "27:19"].map(ref=>({z:'جارٍ تحميل الآية...',ref,c:1}))};
+const azOrder=['morning','evening','wakeup','sleep','prayer','jawame','rizq_verses','quran_dua','ruqyah','wudu_home'];
+const verseCache={};
+async function loadVerse(ref,node){if(verseCache[ref]){node.textContent=verseCache[ref];return;}try{const [sur,range]=ref.split(':');let text='';if(range.includes('-')){const [a,b]=range.split('-').map(Number);const r=await fetch('https://api.alquran.cloud/v1/surah/'+sur+'/quran-uthmani');if(!r.ok)throw Error();const j=await r.json();text=j.data.ayahs.filter(x=>x.numberInSurah>=a&&x.numberInSurah<=b).map(x=>x.text+' ﴿'+x.numberInSurah+'﴾').join(' ');}else{const r=await fetch('https://api.alquran.cloud/v1/ayah/'+ref+'/quran-uthmani');if(!r.ok)throw Error();const j=await r.json();text=j.data.text+' ﴿'+j.data.surah.name+' '+j.data.numberInSurah+'﴾';}if(!text)throw Error();verseCache[ref]=text;node.textContent=text;}catch(e){node.textContent='تعذر جلب نص الآية. ';const a=document.createElement('a');a.href='https://quran.com/'+ref;a.target='_blank';a.rel='noopener noreferrer';a.textContent='اقرأ الآية من المصحف';node.append(a);}}
+
 const azCats = document.getElementById('azCats');
-Object.keys(localAzkar).forEach(k => {
+azOrder.forEach(k => {
   const c = localAzkar[k];
   const d = document.createElement('div');
   d.className = 'item';
@@ -404,7 +404,7 @@ function showAz(k){
     card.innerHTML = `<p class="qf">${it.z}</p><div class="zfoot"><span style="color:var(--muted);font-size:.85rem">التكرار: ${it.c}</span><button class="cbtn">${rem}</button></div>`;
     const b = card.querySelector('.cbtn');
     b.onclick = () => { if(rem>1){rem--;b.textContent=rem;}else{rem=0;b.textContent='✓ تم';b.classList.add('done');} };
-    list.appendChild(card);
+    list.appendChild(card);if(it.ref)loadVerse(it.ref,card.querySelector('.qf'));
   });
   const v = document.getElementById('azView'); v.style.display='block'; v.scrollIntoView({behavior:'smooth'});
 }
@@ -431,12 +431,12 @@ function loadSura(n){
 }
 
 const booksList = [
-  { id: 'bukhari', name: 'صحيح البخاري', total: 'مئات الأحاديث' },
-  { id: 'muslim', name: 'صحيح مسلم', total: 'مئات الأحاديث' },
-  { id: 'abudawud', name: 'سنن أبي داود', total: 'مئات الأحاديث' },
-  { id: 'tirmidhi', name: 'جامع الترمذي', total: 'مئات الأحاديث' },
-  { id: 'nasai', name: 'سنن النسائي', total: 'مئات الأحاديث' },
-  { id: 'ibnmajah', name: 'سنن ابن ماجه', total: 'مئات الأحاديث' }
+  { id: 'bukhari', name: 'صحيح البخاري', total: 'أحاديث الكتاب' },
+  { id: 'muslim', name: 'صحيح مسلم', total: 'أحاديث الكتاب' },
+  { id: 'abudawud', name: 'سنن أبي داود', total: 'أحاديث الكتاب' },
+  { id: 'tirmidhi', name: 'جامع الترمذي', total: 'أحاديث الكتاب' },
+  { id: 'nasai', name: 'سنن النسائي', total: 'أحاديث الكتاب' },
+  { id: 'ibnmajah', name: 'سنن ابن ماجه', total: 'أحاديث الكتاب' },{ id: 'ahmad', name: 'مسند أحمد', total: 'أحاديث الكتاب' },{ id: 'darimi', name: 'سنن الدارمي', total: 'أحاديث الكتاب' },{ id: 'malik', name: 'موطأ مالك', total: 'أحاديث الكتاب' }
 ];
 let curBook = 'bukhari', curPage = 1;
 const hbGrid = document.getElementById('hBooks');
@@ -456,11 +456,17 @@ function fetchHadiths(){
     .then(res => {
       l.innerHTML = res.data.hadiths.map(h => `<div class="zcard"><p class="qf">${h.arab}</p><span style="color:var(--gold);font-size:.82rem">حديث رقم: ${h.number}</span></div>`).join('');
     }).catch(() => {
-      l.innerHTML = '<div class="zcard"><p class="qf">قال رسول الله ﷺ: «إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى».</p></div>';
+      l.innerHTML = '<div class="zcard"><p>تصفح موسوعة الحديث مباشرة من المصدر.</p><a href="https://hdith.com/encyclopedia" target="_blank" rel="noopener noreferrer">فتح موسوعة الحديث</a><button class="btn" onclick="fetchHadiths()">إعادة المحاولة</button></div>'; 
     });
 }
 function nextHPage(){ curPage++; fetchHadiths(); }
 function prevHPage(){ if(curPage>1){ curPage--; fetchHadiths(); } }
+
+
+const libraryData={"قصص الأنبياء": [["آدم", "البقرة 30-39"], ["نوح", "سورة نوح"], ["هود", "الأعراف 65-72"], ["صالح", "هود 61-68"], ["إبراهيم", "البقرة 124-129"], ["لوط", "هود 77-83"], ["إسماعيل", "مريم 54-55"], ["إسحاق", "هود 71-73"], ["يعقوب", "سورة يوسف"], ["يوسف", "سورة يوسف"], ["شعيب", "هود 84-95"], ["أيوب", "الأنبياء 83-84"], ["ذو الكفل", "الأنبياء 85-86"], ["موسى", "سورة القصص"], ["هارون", "طه 29-36"], ["داود", "ص 17-26"], ["سليمان", "النمل 15-44"], ["إلياس", "الصافات 123-132"], ["اليسع", "الأنعام 86"], ["يونس", "الصافات 139-148"], ["زكريا", "مريم 2-15"], ["يحيى", "مريم 12-15"], ["عيسى", "آل عمران 45-59"], ["محمد ﷺ", "الأحزاب 21"]], "سير الصحابة": [["أبو بكر الصديق", "التوبة 40"], ["عمر بن الخطاب", "سير أعلام النبلاء"], ["عثمان بن عفان", "سير أعلام النبلاء"], ["علي بن أبي طالب", "الطبقات الكبرى"], ["خديجة بنت خويلد", "السيرة النبوية"], ["عائشة بنت أبي بكر", "الإصابة في تمييز الصحابة"], ["فاطمة الزهراء", "سير أعلام النبلاء"], ["بلال بن رباح", "أسد الغابة"], ["خالد بن الوليد", "البداية والنهاية"], ["حمزة بن عبد المطلب", "السيرة النبوية"], ["مصعب بن عمير", "الطبقات الكبرى"], ["سلمان الفارسي", "سير أعلام النبلاء"], ["أبو هريرة", "الإصابة"], ["عبد الله بن عباس", "سير أعلام النبلاء"], ["عبد الله بن مسعود", "سير أعلام النبلاء"], ["أبو عبيدة بن الجراح", "أسد الغابة"], ["سعد بن أبي وقاص", "سير أعلام النبلاء"], ["الزبير بن العوام", "الطبقات الكبرى"], ["طلحة بن عبيد الله", "سير أعلام النبلاء"], ["أنس بن مالك", "الإصابة"]], "السلف الصالح والعلماء": [["الحسن البصري", "سير أعلام النبلاء"], ["سعيد بن المسيب", "سير أعلام النبلاء"], ["عمر بن عبد العزيز", "البداية والنهاية"], ["أبو حنيفة", "سير أعلام النبلاء"], ["الإمام مالك", "الموطأ"], ["الإمام الشافعي", "الرسالة"], ["أحمد بن حنبل", "المسند"], ["البخاري", "صحيح البخاري"], ["مسلم", "صحيح مسلم"], ["النووي", "رياض الصالحين"], ["ابن حجر العسقلاني", "فتح الباري"], ["ابن كثير", "البداية والنهاية"], ["الذهبي", "سير أعلام النبلاء"], ["ابن القيم", "زاد المعاد"]], "فهرس الكتب الإسلامية": [["صحيح البخاري", "ابحث عن الكتاب للقراءة من مصدره"], ["صحيح مسلم", "ابحث عن الكتاب للقراءة من مصدره"], ["سنن أبي داود", "ابحث عن الكتاب للقراءة من مصدره"], ["جامع الترمذي", "ابحث عن الكتاب للقراءة من مصدره"], ["سنن النسائي", "ابحث عن الكتاب للقراءة من مصدره"], ["سنن ابن ماجه", "ابحث عن الكتاب للقراءة من مصدره"], ["مسند أحمد", "ابحث عن الكتاب للقراءة من مصدره"], ["موطأ مالك", "ابحث عن الكتاب للقراءة من مصدره"], ["سنن الدارمي", "ابحث عن الكتاب للقراءة من مصدره"], ["رياض الصالحين", "ابحث عن الكتاب للقراءة من مصدره"], ["الأربعون النووية", "ابحث عن الكتاب للقراءة من مصدره"], ["الشمائل المحمدية", "ابحث عن الكتاب للقراءة من مصدره"], ["الأدب المفرد", "ابحث عن الكتاب للقراءة من مصدره"], ["البداية والنهاية", "ابحث عن الكتاب للقراءة من مصدره"], ["سير أعلام النبلاء", "ابحث عن الكتاب للقراءة من مصدره"], ["الإصابة في تمييز الصحابة", "ابحث عن الكتاب للقراءة من مصدره"], ["أسد الغابة", "ابحث عن الكتاب للقراءة من مصدره"], ["الطبقات الكبرى", "ابحث عن الكتاب للقراءة من مصدره"], ["زاد المعاد", "ابحث عن الكتاب للقراءة من مصدره"], ["الرحيق المختوم", "ابحث عن الكتاب للقراءة من مصدره"]]};let libSelected='';
+function renderLibrary(){const q=document.getElementById('libSearch').value.trim(),box=document.getElementById('libCats');box.innerHTML='';Object.entries(libraryData).forEach(([cat,arr])=>{const count=arr.filter(x=>x.join(' ').includes(q)).length;if(!count)return;const b=document.createElement('button');b.type='button';b.className='item';b.textContent=cat+' ('+count+')';b.onclick=()=>showLibrary(cat);box.appendChild(b);});if(libSelected)showLibrary(libSelected,false);}
+function showLibrary(cat,scroll=true){libSelected=cat;const q=document.getElementById('libSearch').value.trim(),items=libraryData[cat].filter(x=>x.join(' ').includes(q)),box=document.getElementById('libList');box.innerHTML='';document.getElementById('libTitle').textContent=cat+' • '+items.length+' مدخل';items.forEach(([title,ref])=>{const a=document.createElement('article');a.className='zcard library-book';const h=document.createElement('h4');h.textContent=title;const p=document.createElement('p');p.textContent='للمطالعة: '+ref;const link=document.createElement('a');link.href='https://shamela.ws/search.php?query='+encodeURIComponent(title);link.target='_blank';link.rel='noopener noreferrer';link.textContent='🔎 ابحث عن النص الكامل للقراءة';a.append(h,p,link);box.appendChild(a);});document.getElementById('libView').style.display='block';if(scroll)document.getElementById('libView').scrollIntoView({behavior:'smooth'});}
+renderLibrary();
 
 const dreams = [
   { s: "قراءة القرآن", d: "هداية وطمأنينة ورفعة شأن وزوال هموم." },
@@ -498,7 +504,7 @@ const idxItems = [
   { t: "🛡️ الرقية الشرعية", f: () => { goTab('azkar', document.querySelectorAll('.tab')[1]); showAz('ruqyah'); } },
   { t: "📗 المصحف والتفسير", f: () => goTab('quran', document.querySelectorAll('.tab')[2]) },
   { t: "📚 مكتبة الحديث النبوي", f: () => goTab('hadith', document.querySelectorAll('.tab')[3]) },
-  { t: "🌙 موسوعة تفسير الأحلام", f: () => goTab('dreams', document.querySelectorAll('.tab')[4]) }
+  { t: "📚 المكتبة الإسلامية", f: () => goTab('library', document.querySelectorAll('.tab')[4]) },{ t: "🌙 موسوعة تفسير الأحلام", f: () => goTab('dreams', document.querySelectorAll('.tab')[5]) }
 ];
 const idxG = document.getElementById('idxGrid');
 idxItems.forEach(it => {
@@ -508,42 +514,14 @@ idxItems.forEach(it => {
 });
 
 
-  // مواقيت الصلاة من AlAdhan، الطريقة 5: الهيئة المصرية العامة للمساحة.
-  const prayerNames=[['Fajr','الفجر','🌄'],['Sunrise','الشروق','🌤️'],['Dhuhr','الظهر','☀️'],['Asr','العصر','🌇'],['Maghrib','المغرب','🌆'],['Isha','العشاء','🌙']];
-  let prayerState=null;
-  const prayerText=id=>document.getElementById(id);
-  function prayerClock(time){const parts=(time||'').match(/^(\d{1,2}):(\d{2})/);return parts?Number(parts[1])*60+Number(parts[2]):null;}
-  function prayerTimeLabel(t){const m=prayerClock(t);if(m===null)return '—';const h=Math.floor(m/60);return String(h%12||12).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+(h>=12?' م':' ص');}
-  function prayerCurrentMinutes(zone){try{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return Number(parts.find(x=>x.type==='hour').value)*60+Number(parts.find(x=>x.type==='minute').value);}catch(e){const d=new Date();return d.getHours()*60+d.getMinutes();}}
-  function updatePrayerProgress(){
-    if(!prayerState)return;
-    const now=prayerCurrentMinutes(prayerState.zone);const times=prayerNames.map(x=>prayerClock(prayerState.times[x[0]]));
-    const valid=[0,2,3,4,5].filter(i=>times[i]!==null);const next=valid.find(i=>times[i]>now);
-    const active=[...valid].reverse().find(i=>times[i]<=now);
-    document.querySelectorAll('.prayer-point').forEach((el,i)=>el.classList.toggle('active',i===active));
-    const index=next===undefined?0:next;const delta=next===undefined?1440-now+times[0]:times[index]-now;
-    const label=prayerNames[index][1];const remaining=Math.max(0,delta);
-    prayerText('prayerNext').textContent='الصلاة القادمة: '+label+' • متبقي '+Math.floor(remaining/60)+' ساعة و'+(remaining%60)+' دقيقة';
-  }
-  async function loadPrayers(mode='city',coords){
-    prayerText('prayerNext').textContent='جارٍ جلب المواقيت...';
-    const city=prayerText('prayerCity').value.trim()||'Cairo';
-    const url=mode==='coords'&&coords
-      ?'https://api.aladhan.com/v1/timings/'+new Date().toLocaleDateString('en-GB',{timeZone:'Africa/Cairo'}).replaceAll('/','-')+'?latitude='+encodeURIComponent(coords.latitude)+'&longitude='+encodeURIComponent(coords.longitude)+'&method=5'
-      :'https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country=Egypt&method=5';
-    try{
-      const res=await fetch(url);if(!res.ok)throw Error('request failed');const data=await res.json();if(!data.data?.timings)throw Error('invalid response');
-      const t=data.data.timings;const zone=data.data.meta?.timezone||'Africa/Cairo';prayerState={times:t,zone};
-      prayerText('prayerPlace').textContent=(mode==='coords'?'موقعك الحالي':city+'، مصر')+' • الهيئة المصرية العامة للمساحة';
-      prayerText('prayerDate').textContent='التاريخ: '+(data.data.date?.readable||'اليوم');
-      const grid=prayerText('prayerGrid');grid.innerHTML='';
-      prayerNames.forEach(([key,name,icon])=>{const el=document.createElement('div');el.className='prayer-point';el.innerHTML='<span class="icon">'+icon+'</span><strong>'+name+'</strong><span>'+prayerTimeLabel(t[key])+'</span>';grid.appendChild(el);});
-      updatePrayerProgress();
-    }catch(e){prayerState=null;prayerText('prayerNext').textContent='تعذر جلب المواقيت الآن. يمكنك إعادة المحاولة أو تغيير المدينة.';prayerText('prayerGrid').innerHTML='';}
-  }
-  function locatePrayers(){if(!navigator.geolocation){prayerText('prayerNext').textContent='تحديد الموقع غير مدعوم هنا، اختر المدينة.';return;}
-    navigator.geolocation.getCurrentPosition(p=>loadPrayers('coords',p.coords),()=>{prayerText('prayerNext').textContent='تعذر الوصول للموقع، يمكنك كتابة المدينة.';},{enableHighAccuracy:false,timeout:10000});}
-  loadPrayers();setInterval(updatePrayerProgress,60000);
+const prayerNames=[['Fajr','الفجر','🌄'],['Sunrise','الشروق','🌤️'],['Dhuhr','الظهر','☀️'],['Asr','العصر','🌇'],['Maghrib','المغرب','🌆'],['Isha','العشاء','🌙']];let prayerState=null;
+function toMinutes(t){const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);return m?+m[1]*60+(+m[2]):null;}
+function labelTime(t){const m=toMinutes(t);if(m===null)return '—';const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h>=12?' م':' ص');}
+function nowPrayerMinutes(zone){const a=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return +a.find(x=>x.type==='hour').value*60+(+a.find(x=>x.type==='minute').value);}
+function updatePrayer(){if(!prayerState)return;const {times,zone}=prayerState,now=nowPrayerMinutes(zone),valid=[0,2,3,4,5],arr=prayerNames.map(x=>toMinutes(times[x[0]])),next=valid.find(i=>arr[i]!==null&&arr[i]>now),active=[...valid].reverse().find(i=>arr[i]!==null&&arr[i]<=now),index=next===undefined?0:next,delta=next===undefined?1440-now+arr[0]:arr[index]-now;document.querySelectorAll('.prayer-cell').forEach((e,i)=>e.classList.toggle('active',i===active));document.getElementById('prayerNext').textContent='الصلاة القادمة: '+prayerNames[index][1]+' • متبقي '+Math.floor(delta/60)+' ساعة و'+delta%60+' دقيقة';}
+async function loadPrayers(coords){const city=document.getElementById('prayerCity').value.trim()||'Cairo';document.getElementById('prayerNext').textContent='جارٍ جلب المواقيت...';const date=new Date().toLocaleDateString('en-GB',{timeZone:'Africa/Cairo'}).replaceAll('/','-');const url=coords?'https://api.aladhan.com/v1/timings/'+date+'?latitude='+coords.latitude+'&longitude='+coords.longitude+'&method=5':'https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country=Egypt&method=5';try{const r=await fetch(url);if(!r.ok)throw Error();const j=await r.json();if(!j.data?.timings)throw Error();const t=j.data.timings;prayerState={times:t,zone:j.data.meta?.timezone||'Africa/Cairo'};document.getElementById('prayerPlace').textContent=(coords?'موقعك الحالي':city+'، مصر')+' • الهيئة المصرية العامة للمساحة';document.getElementById('prayerDate').textContent='التاريخ: '+j.data.date.readable;const grid=document.getElementById('prayerGrid');grid.innerHTML='';prayerNames.forEach(([key,name,icon])=>{const d=document.createElement('div');d.className='prayer-cell';d.innerHTML='<span>'+icon+'</span><strong>'+name+'</strong><span>'+labelTime(t[key])+'</span>';grid.appendChild(d);});updatePrayer();}catch(e){prayerState=null;document.getElementById('prayerNext').textContent='تعذر جلب المواقيت. أعد المحاولة أو اختر مدينة أخرى.';document.getElementById('prayerGrid').innerHTML='';}}
+function locatePrayers(){if(!navigator.geolocation){alert('تحديد الموقع غير مدعوم هنا');return;}navigator.geolocation.getCurrentPosition(p=>loadPrayers(p.coords),()=>alert('اسمح بالوصول للموقع أو اكتب المدينة'),{timeout:10000});}
+loadPrayers();setInterval(updatePrayer,60000);
 
 const dAy = ["﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾","﴿وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا﴾","﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾","﴿وَقُلْ رَبِّ زِدْنِي عِلْمًا﴾"];
 const dHa = ["قال ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ».","قال ﷺ: «مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا».","قال ﷺ: «أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»."];
