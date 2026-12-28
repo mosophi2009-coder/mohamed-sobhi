@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0B241E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="إذاعة القرآن الكريم">
+    <title>إذاعة القرآن الكريم من القاهرة</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B241E'/%3E%3Crect x='15' y='32' width='70' height='48' rx='10' fill='%23D4AF37'/%3E%3Ccircle cx='35' cy='56' r='12' fill='%230B241E'/%3E%3Crect x='55' y='44' width='20' height='6' rx='3' fill='%230B241E'/%3E%3Crect x='55' y='54' width='20' height='6' rx='3' fill='%230B241E'/%3E%3Crect x='55' y='64' width='20' height='6' rx='3' fill='%230B241E'/%3E%3Cline x1='25' y1='32' x2='68' y2='14' stroke='%23E6C27A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B241E'/%3E%3Crect x='15' y='32' width='70' height='48' rx='10' fill='%23D4AF37'/%3E%3Ccircle cx='35' cy='56' r='12' fill='%230B241E'/%3E%3Crect x='55' y='44' width='20' height='6' rx='3' fill='%230B241E'/%3E%3Crect x='55' y='54' width='20' height='6' rx='3' fill='%230B241E'/%3E%3Crect x='55' y='64' width='20' height='6' rx='3' fill='%230B241E'/%3E%3Cline x1='25' y1='32' x2='68' y2='14' stroke='%23E6C27A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: radial-gradient(circle at top, #133B31 0%, #081A15 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #0B241E;
+            border: 1.5px solid rgba(212, 175, 55, 0.35);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 410px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+        .logo-box {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 14px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1.5px solid #D4AF37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+        }
+        h1 {
+            color: #E6C27A;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .subtitle {
+            color: #9BB8B0;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .status-bar {
+            background: #153B31;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #F59E0B;
+            display: inline-block;
+        }
+        .dot.live {
+            background: #10B981;
+            box-shadow: 0 0 10px #10B981;
+            animation: pulse 1.5s infinite;
+        }
+        .dot.paused {
+            background: #9CA3AF;
+        }
+        .dot.error {
+            background: #EF4444;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 13px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #E6C27A 0%, #C59B27 100%);
+            color: #0B241E;
+            flex: 2;
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+        }
+        .btn-secondary {
+            background: #1D4D40;
+            color: #FFFFFF;
+            flex: 1;
+        }
+        .volume-box {
+            background: rgba(21, 59, 49, 0.55);
+            padding: 12px 16px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .volume-box span {
+            font-size: 18px;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #153B31;
+            border-radius: 5px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #E6C27A;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(230, 194, 122, 0.6);
+        }
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.35), transparent);
+            margin: 18px 0;
+        }
+        .prayer {
+            color: #E6C27A;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .social-title {
+            color: #9BB8B0;
+            font-size: 12.5px;
+            margin-bottom: 14px;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+        .social-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #153B31;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #E6C27A;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .social-btn:hover {
+            background: #D4AF37;
+            color: #0B241E;
+            transform: translateY(-3px);
+        }
+        .social-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo-box">📻</div>
+    <h1>إذاعة القرآن الكريم</h1>
+    <p class="subtitle">البث المباشر من القاهرة</p>
+
+    <div class="status-bar">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">اضغط تشغيل لبدء البث المباشر</span>
+    </div>
+
+    <div class="controls">
+        <button class="btn btn-primary" id="playBtn" onclick="togglePlay()">
+            <span id="playIcon">▶</span>
+            <span id="playLabel">تشغيل البث</span>
+        </button>
+        <button class="btn btn-secondary" onclick="reloadStream()" title="تحديث البث">
+            🔄 تحديث
+        </button>
+    </div>
+
+    <div class="volume-box">
+        <span>🔊</span>
+        <input type="range" id="volSlider" min="0" max="1" step="0.01" value="0.85" oninput="setVolume(this.value)">
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="prayer">اللهم صل وسلم وبارك على نبينا محمد وعلى آله وصحبه أجمعين</p>
+    <p class="social-title">تابع صفحتنا على منصات التواصل الإجتماعي</p>
+
+    <div class="social-links">
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/26.mohamedsobhi" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook" title="فيسبوك">
+            <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        </a>
+        <!-- WhatsApp -->
+        <a href="https://wa.me/201062906883" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp" title="واتساب">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.16 1.41z"/></svg>
+        </a>
+        <!-- Telegram -->
+        <a href="https://t.me/Muhammad_Sobhi" target="_blank" rel="noopener" class="social-btn" aria-label="Telegram" title="تليجرام">
+            <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/mohamedsobhi.2/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram" title="إنستجرام">
+            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        </a>
+    </div>
+</div>
+
+<audio id="radioPlayer" preload="none"></audio>
+
+<script>
+    const streams = [
+        "https://n0e.radiojar.com/8s5u5tpdtwzuv",
+        "https://stream.radiojar.com/8s5u5tpdtwzuv"
+    ];
+    let currentStreamIdx = 0;
+    let isPlaying = false;
+
+    const audio = document.getElementById("radioPlayer");
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const playIcon = document.getElementById("playIcon");
+    const playLabel = document.getElementById("playLabel");
+
+    audio.volume = 0.85;
+
+    function updateUI(state, msg) {
+        statusDot.className = "dot " + state;
+        statusText.textContent = msg;
+        if (state === "live") {
+            playIcon.textContent = "⏸";
+            playLabel.textContent = "إيقاف مؤقت";
+        } else {
+            playIcon.textContent = "▶";
+            playLabel.textContent = "تشغيل البث";
+        }
+    }
+
+    function togglePlay() {
+        if (!isPlaying) {
+            updateUI("", "جاري الاتصال بالبث المباشر...");
+            if (!audio.src) {
+                audio.src = streams[currentStreamIdx];
+            }
+            audio.play().then(() => {
+                isPlaying = true;
+                updateUI("live", "متصل الآن — البث المباشر يعمل");
+            }).catch(() => {
+                tryNextStream();
+            });
+        } else {
+            audio.pause();
+            isPlaying = false;
+            updateUI("paused", "البث متوقف مؤقتاً");
+        }
+    }
+
+    function tryNextStream() {
+        currentStreamIdx = (currentStreamIdx + 1) % streams.length;
+        audio.src = streams[currentStreamIdx];
+        audio.play().then(() => {
+            isPlaying = true;
+            updateUI("live", "متصل الآن — البث المباشر يعمل");
+        }).catch(() => {
+            isPlaying = false;
+            updateUI("error", "تعذر الاتصال — اضغط تحديث");
+        });
+    }
+
+    function reloadStream() {
+        audio.pause();
+        isPlaying = false;
+        updateUI("", "جاري إعادة الاتصال...");
+        audio.src = streams[currentStreamIdx] + "?t=" + Date.now();
+        audio.play().then(() => {
+            isPlaying = true;
+            updateUI("live", "متصل الآن — البث المباشر يعمل");
+        }).catch(() => {
+            tryNextStream();
+        });
+    }
+
+    function setVolume(val) {
+        audio.volume = parseFloat(val);
+    }
+
+    audio.addEventListener("error", () => {
+        if (isPlaying) {
+            updateUI("error", "انقطع الاتصال — جاري المحاولة...");
+            setTimeout(reloadStream, 2000);
+        }
+    });
+</script>
+
+</body>
+</html>
