@@ -773,7 +773,7 @@ const PRAYER_SOURCES=[
 async function loadPrayers(){
   const next=document.getElementById('prayerNext');next.textContent='جارٍ جلب المواقيت...';
   let got=null,src=null;
-  for(const s of PRAYER_SOURCES){try{const j=await fetchJSONWithin(s.url(),7000);got=s.parse(j);src=s.name;break;}catch(e){}}
+  try{const win=await Promise.any(PRAYER_SOURCES.map(s=>fetchJSONWithin(s.url(),6000).then(j=>({s,res:s.parse(j)}))));got=win.res;src=win.s.name;}catch(e){got=null;}
   if(got){try{localStorage.setItem('prayerCache',JSON.stringify({day:cairoDay().iso,got}));}catch(e){}}
   else{try{const c=JSON.parse(localStorage.getItem('prayerCache')||'null');if(c&&c.got){got=c.got;src='cache';}}catch(e){}}
   if(!got){prayerState=null;next.textContent='تعذر جلب المواقيت الآن. تأكد من الاتصال بالإنترنت وحدّث الصفحة.';document.getElementById('prayerGrid').innerHTML='';return;}
