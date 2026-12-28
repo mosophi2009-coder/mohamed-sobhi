@@ -759,7 +759,31 @@ function updatePrayer(){
   document.getElementById('prayerNext').textContent='الصلاة القادمة: '+prayerNames[index][1]+' • '+fmt(Math.floor(seconds/3600))+' ساعة : '+fmt(Math.floor(seconds%3600/60))+' دقيقة : '+fmt(seconds%60)+' ثانية';
 }
 function prayerLocation(){return {city:'Cairo',country:'Egypt',countryAr:'مصر'};}
-async function loadPrayers(coords){const loc=prayerLocation(),city=loc.city;document.getElementById('prayerNext').textContent='جارٍ جلب المواقيت...';const date=new Date().toLocaleDateString('en-GB',{timeZone:'Africa/Cairo'}).replaceAll('/','-');const url=coords?'https://api.aladhan.com/v1/timings/'+date+'?latitude='+coords.latitude+'&longitude='+coords.longitude+'&method=5':'https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(loc.country)+'&method=5';try{const ctl2=new AbortController();const to2=setTimeout(()=>ctl2.abort(),8000);let r;try{r=await fetch(url,{signal:ctl2.signal});}finally{clearTimeout(to2);}if(!r.ok)throw Error();const j=await r.json();if(!j.data?.timings)throw Error();const t=j.data.timings;prayerState={times:t,zone:j.data.meta?.timezone||'Africa/Cairo'};document.getElementById('prayerPlace').textContent=(coords?'موقعك الحالي':'القاهرة، '+loc.countryAr)+(loc.country==='Egypt'?' • الهيئة المصرية العامة للمساحة':'');document.getElementById('prayerDate').textContent='التاريخ: '+j.data.date.readable;const grid=document.getElementById('prayerGrid');grid.innerHTML='';prayerNames.forEach(([key,name,icon])=>{const d=document.createElement('div');d.className='prayer-cell';d.innerHTML='<span>'+icon+'</span><strong>'+name+'</strong><span>'+labelTime(t[key])+'</span>';grid.appendChild(d);});updatePrayer();}catch(e){prayerState=null;document.getElementById('prayerNext').textContent='تعذر جلب المواقيت. أعد المحاولة أو اختر مدينة أخرى.';document.getElementById('prayerGrid').innerHTML='';}}
+function cairoDay(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const g=k=>p.find(x=>x.type===k).value;return {iso:g('year')+'-'+g('month')+'-'+g('day'),dmy:g('day')+'-'+g('month')+'-'+g('year')};}
+async function fetchJSONWithin(url,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(t);}}
+function pickTimings(t){const need=['Fajr','Dhuhr','Asr','Maghrib','Isha'];const out={};need.forEach(k=>{const m=String(t[k]||'').match(/(\d{1,2}):(\d{2})/);if(!m)throw Error('missing '+k);out[k]=m[1].padStart(2,'0')+':'+m[2];});const sr=String(t.Sunrise||'').match(/(\d{1,2}):(\d{2})/);out.Sunrise=sr?sr[1].padStart(2,'0')+':'+sr[2]:'';return out;}
+const PRAYER_SOURCES=[
+  {name:'aladhan',url:()=>'https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5',
+   parse:j=>({times:pickTimings(j.data.timings),readable:j.data.date.readable,zone:j.data.meta.timezone||'Africa/Cairo',official:true})},
+  {name:'aladhan-coords',url:()=>'https://api.aladhan.com/v1/timings/'+cairoDay().dmy+'?latitude=30.0444&longitude=31.2357&method=5',
+   parse:j=>({times:pickTimings(j.data.timings),readable:j.data.date.readable,zone:j.data.meta.timezone||'Africa/Cairo',official:true})},
+  {name:'mihrab',url:()=>'https://mihrab-api.elghamri.se/v1/times?lat=30.0444&lng=31.2357&date='+cairoDay().iso,
+   parse:j=>{const t=j.times||{};const v=k=>{const x=t[k];return x&&(x.printed||x.time)||'';};return {times:pickTimings({Fajr:v('fajr'),Sunrise:v('sunrise'),Dhuhr:v('dhuhr'),Asr:v('asr'),Maghrib:v('maghrib'),Isha:v('isha')}),readable:cairoDay().iso,zone:(j.clock&&j.clock.zone)||'Africa/Cairo',official:false};}}
+];
+async function loadPrayers(){
+  const next=document.getElementById('prayerNext');next.textContent='جارٍ جلب المواقيت...';
+  let got=null,src=null;
+  for(const s of PRAYER_SOURCES){try{const j=await fetchJSONWithin(s.url(),7000);got=s.parse(j);src=s.name;break;}catch(e){}}
+  if(got){try{localStorage.setItem('prayerCache',JSON.stringify({day:cairoDay().iso,got}));}catch(e){}}
+  else{try{const c=JSON.parse(localStorage.getItem('prayerCache')||'null');if(c&&c.got){got=c.got;src='cache';}}catch(e){}}
+  if(!got){prayerState=null;next.textContent='تعذر جلب المواقيت الآن. تأكد من الاتصال بالإنترنت وحدّث الصفحة.';document.getElementById('prayerGrid').innerHTML='';return;}
+  const t=got.times;prayerState={times:t,zone:got.zone};
+  document.getElementById('prayerPlace').textContent='القاهرة، مصر'+(got.official?' • الهيئة المصرية العامة للمساحة':(src==='cache'?' • آخر مواقيت محفوظة':' • مصدر بديل'));
+  document.getElementById('prayerDate').textContent='التاريخ: '+got.readable;
+  const grid=document.getElementById('prayerGrid');grid.innerHTML='';
+  prayerNames.forEach(([key,name,icon])=>{const d=document.createElement('div');d.className='prayer-cell';d.innerHTML='<span>'+icon+'</span><strong>'+name+'</strong><span>'+labelTime(t[key])+'</span>';grid.appendChild(d);});
+  updatePrayer();
+}
 loadPrayers();setInterval(updatePrayer,1000);
 
 const dAy = ["﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾","﴿وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا﴾","﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾","﴿وَقُلْ رَبِّ زِدْنِي عِلْمًا﴾"];
