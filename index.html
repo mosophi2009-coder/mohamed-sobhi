@@ -53,9 +53,6 @@ nav.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:15px
 .dcard h4{color:var(--gold);margin-bottom:6px}
 footer{background:var(--card);border-top:1px solid var(--border);text-align:center;padding:26px 15px;margin-top:28px}
 .sadaqah{background:var(--card2);border:1px solid var(--gold);border-radius:14px;padding:15px;max-width:700px;margin:0 auto 16px}
-.socials{display:flex;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
-.socials a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:var(--card2);color:var(--text);text-decoration:none;border:1px solid var(--border);font-weight:700;font-size:.9rem}
-.socials a:hover{border-color:var(--gold);color:var(--gold)}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;align-items:center;justify-content:center;padding:15px}
 .modal.open{display:flex}
 .mbody{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:22px;width:100%;max-width:420px;max-height:92vh;overflow-y:auto}
@@ -63,7 +60,6 @@ footer{background:var(--card);border-top:1px solid var(--border);text-align:cent
 .fg input{width:100%;padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-family:'Cairo',sans-serif}
 .gbtn{width:100%;background:#fff;color:#222;border:1px solid #ddd;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Cairo',sans-serif;margin-top:10px}
 
-.socials a{transition:transform .2s;gap:9px}.socials a:hover{transform:translateY(-3px)}.socials svg{width:23px;height:23px;fill:currentColor}.socials .fb{color:#78b4ff}.socials .wa{color:#62e698}.socials .tg{color:#65c9fa}.socials .ig{color:#f4a0cb}
 .avatar{display:block;margin:0 auto 12px;width:88px;height:88px;object-fit:cover;border:3px solid var(--gold);border-radius:50%;background:var(--card2)}.avatar-mini{width:27px;height:27px;object-fit:cover;border-radius:50%;border:1px solid var(--gold);vertical-align:middle;margin-left:6px}.small-note{font-size:.82rem;color:var(--muted);margin:8px 0}
 .prayer-card{background:linear-gradient(135deg,#153b31,#254b62);border:1px solid var(--gold);border-radius:18px;padding:20px;margin:20px 0;color:#fff}.prayer-card h3{color:#f0d377}.prayer-card .small-note{color:#cbded7}.prayer-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:15px 0}.prayer-cell{background:#ffffff12;text-align:center;padding:12px 4px;border-radius:12px;border:1px solid #ffffff35;font-size:.85rem}.prayer-cell strong{display:block;color:#f0d377}.prayer-cell.active{background:#a4e66a33;border:2px solid #a4e66a}.prayer-next{color:#b6ff9b;font-weight:800;font-size:1.1rem}.prayer-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.prayer-controls label{flex:1 1 170px}.prayer-controls .inp{margin:0}.library-book{cursor:default}.library-book h4{color:var(--gold)}
 @media(max-width:650px){.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.prayer-card{padding:14px}}
@@ -83,7 +79,6 @@ body.light{--text:#092119;--muted:#365d50}
 .mushaf-verse-number{color:#926d17;font-size:1.15rem;white-space:nowrap}
 .mushaf-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center;margin:15px 0}
 .mushaf-toolbar .inp{max-width:120px;margin:0}.book-reader{border:1px solid var(--gold);border-radius:16px;padding:20px;background:var(--card2);margin-top:14px}.book-reader h3{color:var(--gold)}
-.byline{font-family:'Aref Ruqaa',serif;font-size:1.35rem;color:var(--gold);margin-top:18px}
 .fadl{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card2);border-inline-start:3px solid var(--gold);color:var(--text);font-size:.92rem;line-height:1.8}
 .rem-box{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)}
 .rem-chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:600;color:#f3f7f5;cursor:pointer}
@@ -125,7 +120,7 @@ body.light{--text:#092119;--muted:#365d50}
    <div id="sec-azkar" class="sec">
     <div class="card">
      <h3 style="color:var(--gold);margin-bottom:12px">📿 الأذكار والأدعية بالترتيب</h3>
-     <div class="grid" id="azCats"></div>
+     <div class="card" style="margin:12px 0;background:var(--card2)"><strong>📿 متابعة الأذكار</strong><p id="azProgressInfo" class="small-note">ابدأ قراءة الأذكار لحفظ موضعك تلقائيًا.</p><button type="button" class="btn btn-gold" onclick="resumeAzkar()">▶ أكمل من آخر ذكر</button> <button type="button" class="btn" onclick="resetAzProgress()">↺ بدء الأذكار من جديد</button></div><div class="card" style="background:var(--card2);margin:12px 0"><label for="azProgressCategory">📊 تقدم الأذكار</label><select id="azProgressCategory" class="inp" onchange="updateAzVisual()"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="wakeup">أذكار الاستيقاظ</option><option value="sleep">أذكار النوم</option></select><progress id="azVisualBar" max="100" value="0" style="width:100%;height:20px;accent-color:var(--gold)"></progress><p id="azVisualLabel" aria-live="polite">0%</p></div><div class="grid" id="azCats"></div>
     </div>
     <div class="card" id="azView" style="display:none">
      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
@@ -257,27 +252,6 @@ body.light{--text:#092119;--muted:#365d50}
     <p style="font-size:.94rem">اللهم اغفر لها وارحمها، وعافها واعف عنها، وأكرم نزلها، ووسع مدخلها، واجعل قبرها روضة من رياض الجنة، واجعل هذا العمل في ميزان حسناتها وحسناتنا.</p>
    </div>
    <p class="qf" style="color:var(--gold);font-size:1.25rem;margin-bottom:8px">اللهم صل وسلم وبارك على نبينا محمد وعلى آله وصحبه أجمعين</p>
-   <p style="color:var(--muted);font-size:.9rem">تابع صفحتنا على منصات التواصل الإجتماعي</p>
-   <div class="socials">
-    <a href="https://www.facebook.com/26.mohamedsobhi" target="_blank">
-     <svg class="fb" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.5-3.9 3.78-3.9 1.09 0 2.23.2 2.23.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z" />
-     </svg> فيسبوك
-    </a> <a href="https://wa.me/201062906883?text=%D9%88%D8%AC%D8%AF%D8%AA%20%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%3A%20" target="_blank" rel="noopener">✏️ بلّغ عن خطأ</a> <a href="https://wa.me/201062906883" target="_blank">
-     <svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1l-.7.9c-.1.1-.2.2-.4.1-1.3-.6-2.2-1.4-2.9-2.6-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.4.5.2.9.4 1.3.5.5.2 1 .1 1.4.1.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z" />
-     </svg> واتساب
-    </a> <a href="https://t.me/Muhammad_Sobhi" target="_blank">
-     <svg class="tg" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M21.4 3.3 2.6 10.6c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.8c.2.6.1.8.8.8.5 0 .7-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8L23 4.8c.3-1.3-.5-1.9-1.6-1.5ZM8 13.3 18.9 6.5c.5-.3 1-.1.6.2l-9.3 8.4-.4 3.8L8 13.3Z" />
-     </svg> تليجرام
-    </a> <a href="https://www.instagram.com/mohamedsobhi.2/" target="_blank">
-     <svg class="ig" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z" />
-     </svg> إنستجرام
-    </a>
-   </div>
-   <p class="byline">✦ Designed with care by / Mohammad Sobhi ✦</p>
   </footer>
   <div class="modal" id="authModal">
    <div class="mbody">
@@ -525,22 +499,37 @@ azOrder.forEach(k => {
   d.onclick = () => showAz(k);
   azCats.appendChild(d);
 });
-function showAz(k){
+const AZ_SAVE_KEY='sobhiAzProgressV1', MUSHAF_SAVE_KEY='sobhiMushafPageV1';
+function getAzProgress(){try{return JSON.parse(localStorage.getItem(AZ_SAVE_KEY)||'null')}catch(e){return null}}
+const AZ_COUNTS_KEY='sobhiAzCountsV1';
+function getAzCounts(){try{return JSON.parse(localStorage.getItem(AZ_COUNTS_KEY)||'{}')}catch(e){return {}}}
+function updateAzVisual(){const sel=document.getElementById('azProgressCategory');if(!sel)return;const k=sel.value,items=localAzkar[k]?.items||[],counts=getAzCounts()[k]||{};const total=items.reduce((a,x)=>a+x.c,0),done=items.reduce((a,x,i)=>a+Math.min(x.c,Math.max(0,Number(counts[i])||0)),0),pct=total?Math.round(done/total*100):0;document.getElementById('azVisualBar').value=pct;document.getElementById('azVisualLabel').textContent=pct+'% • '+done+' من '+total+' تكرار';}
+function saveAzCount(k,index,remaining){const all=getAzCounts();all[k]||={};all[k][index]=localAzkar[k].items[index].c-remaining;try{localStorage.setItem(AZ_COUNTS_KEY,JSON.stringify(all))}catch(e){}updateAzVisual()}
+function saveAzProgress(k,index,remaining){try{localStorage.setItem(AZ_SAVE_KEY,JSON.stringify({k,index,remaining}));updateAzProgressInfo()}catch(e){}}
+function updateAzProgressInfo(){const p=getAzProgress(),node=document.getElementById('azProgressInfo');if(!node)return;node.textContent=p&&localAzkar[p.k]?'آخر موضع: '+localAzkar[p.k].t+' • الذكر '+(p.index+1)+' • المتبقي '+p.remaining:'ابدأ قراءة الأذكار لحفظ موضعك تلقائيًا.'}
+function resumeAzkar(){const p=getAzProgress();if(!p||!localAzkar[p.k]){alert('لم تحفظ موضعًا بعد');return;}goTab('azkar',document.querySelectorAll('.tab')[1]);showAz(p.k,p.index)}
+function resetAzProgress(){localStorage.removeItem(AZ_SAVE_KEY);localStorage.removeItem(AZ_COUNTS_KEY);updateAzVisual();updateAzProgressInfo();document.getElementById('azView').style.display='none'}
+function showAz(k,focusIndex=-1){
   const c = localAzkar[k];
   document.getElementById('azTitle').textContent = c.t;
   const list = document.getElementById('azList'); list.innerHTML = '';
-  c.items.forEach(it => {
-    let rem = it.c;
+  const saved=getAzProgress(),counts=getAzCounts()[k]||{};
+  const selector=document.getElementById('azProgressCategory');if(selector&&Array.from(selector.options).some(o=>o.value===k)){selector.value=k;updateAzVisual()}
+  c.items.forEach((it,index) => {
+    let rem = Math.max(0,it.c-(Number(counts[index])||0));
     const card = document.createElement('div'); card.className = 'zcard';
     card.innerHTML = `<p class="qf">${it.z}</p><div class="zfoot"><span style="color:var(--muted);font-size:.85rem">التكرار: ${it.c}</span><button class="cbtn">${rem}</button></div>`;
     const b = card.querySelector('.cbtn');
-    b.onclick = () => { if(rem>1){rem--;b.textContent=rem;}else{rem=0;b.textContent='✓ تم';b.classList.add('done');} };
+    if(rem===0){b.textContent='✓ تم';b.classList.add('done');}
+    b.onclick = () => { if(rem>0)rem--;if(rem===0){b.textContent='✓ تم';b.classList.add('done');}else b.textContent=rem;saveAzProgress(k,index,rem);saveAzCount(k,index,rem); };
     if(it.fadl){const fd=document.createElement('p');fd.className='fadl';fd.textContent='💎 فضل القراءة: '+it.fadl;card.appendChild(fd);}
     list.appendChild(card);if(it.ref)loadVerse(it.ref,card.querySelector('.qf'));
+    if(index===focusIndex){card.style.outline='2px solid var(--gold)';setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'center'}),100)}
   });
   const v = document.getElementById('azView'); v.style.display='block'; v.scrollIntoView({behavior:'smooth'});
 }
 
+updateAzProgressInfo();updateAzVisual();
 fetch('https://api.alquran.cloud/v1/surah').then(r=>r.json()).then(d=>{
   const s = document.getElementById('suraSel');
   d.data.forEach(x=>{ const o=document.createElement('option'); o.value=x.number; o.textContent=`${x.number}. ${x.name} (${x.numberOfAyahs} آية)`; s.appendChild(o); });
@@ -557,7 +546,7 @@ async function loadMushafPage(n){
   const box=document.getElementById('ayahBox'),status=document.getElementById('mushafStatus');status.textContent='جارٍ تحميل الصفحة '+page+'...';box.innerHTML='';
   try{
     const r=await fetch('https://api.alquran.cloud/v1/page/'+page+'/quran-uthmani');if(!r.ok)throw Error();const j=await r.json();if(!Array.isArray(j.data?.ayahs)||!j.data.ayahs.length||j.data.number!==page)throw Error();
-    mushafPage=page;document.getElementById('mushafPageNum').value=page;status.textContent='الصفحة '+page+' من 604 • اضغط على الآية لعرض التفسير الميسر';
+    mushafPage=page;try{localStorage.setItem(MUSHAF_SAVE_KEY,String(page))}catch(e){}updateMushafSavedInfo();document.getElementById('mushafPageNum').value=page;status.textContent='الصفحة '+page+' من 604 • اضغط على الآية لعرض التفسير الميسر';
     let lastSurah=0;const para=document.createElement('div');para.className='mushaf-text';
     for(const a of j.data.ayahs){if(a.surah.number!==lastSurah){const heading=document.createElement('div');heading.className='mushaf-heading';heading.textContent=a.surah.name;para.appendChild(heading);lastSurah=a.surah.number;}
       const span=document.createElement('span');span.className='mushaf-verse';span.textContent=a.text+' ';
@@ -567,6 +556,10 @@ async function loadMushafPage(n){
     box.appendChild(para);
   }catch(e){status.textContent='تعذر تحميل الصفحة من المصدر القرآني. أعد المحاولة.';box.textContent='';}
 }
+function updateMushafSavedInfo(){const p=Number(localStorage.getItem(MUSHAF_SAVE_KEY)),e=document.getElementById('mushafSavedInfo');if(e)e.textContent=p>=1&&p<=604?'آخر صفحة قرأتها: '+p+' من 604':'لم تُحفظ صفحة بعد.'}
+function resumeMushaf(){const p=Number(localStorage.getItem(MUSHAF_SAVE_KEY));if(p>=1&&p<=604)loadMushafPage(p);else alert('افتح صفحة من المصحف أولًا.');}
+function clearMushafBookmark(){localStorage.removeItem(MUSHAF_SAVE_KEY);updateMushafSavedInfo()}
+updateMushafSavedInfo();
 function changeMushafPage(delta){loadMushafPage(Math.max(1,Math.min(604,mushafPage+delta)));}
 async function showVerseTafsir(surah,ayah,el){
   let old=el.querySelector('.tafsir');if(old){old.remove();return;}
