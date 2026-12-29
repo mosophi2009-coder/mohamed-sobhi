@@ -289,9 +289,36 @@ try {
   firebase.initializeApp(firebaseConfig);
   fbAuth = firebase.auth();
   gProvider = new firebase.auth.GoogleAuthProvider();
-  fbAuth.onAuthStateChanged(u => { if (u) syncUser(u); });
+  fbAuth.onAuthStateChanged(async u => {
+    if(u){ await verifyExistingAccount(u); }
+    else { const saved=readSavedProfile();if(saved && saved.uid){localStorage.removeItem('qUser');renderUser();} }
+  });
 } catch(e) {}
 
+// Check Firebase Auth before showing a previously authenticated profile.
+function readSavedProfile(){try{return JSON.parse(localStorage.getItem('qUser')||'null')}catch(e){return null}}
+let checkingAccount=false;
+async function verifyExistingAccount(user){
+  if(!user || checkingAccount)return;
+  checkingAccount=true;
+  try{
+    await user.reload();
+    await user.getIdToken(true);
+    if(fbAuth.currentUser && fbAuth.currentUser.uid===user.uid) await syncUser(user);
+  }catch(e){
+    const code=String(e.code||'');
+    if(['auth/user-not-found','auth/user-disabled','auth/user-token-expired','auth/invalid-user-token'].includes(code)){
+      const saved=readSavedProfile();
+      if(saved && saved.uid===user.uid)localStorage.removeItem('qUser');
+      try{await fbAuth.signOut()}catch(_){}
+      renderUser();
+      alert('الحساب ده اتحذف أو اتوقف. تم تسجيل الخروج ومسح بياناته المحفوظة على الجهاز.');
+    }else console.warn('تعذر التحقق من الحساب مؤقتًا؛ لم يتم حذف البيانات.',e);
+  }finally{checkingAccount=false;}
+}
+// Verify when returning to the tab and periodically while it remains open.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && fbAuth?.currentUser)verifyExistingAccount(fbAuth.currentUser)});
+setInterval(()=>{if(!document.hidden && fbAuth?.currentUser)verifyExistingAccount(fbAuth.currentUser)},60000);
 function userDoc(uid) { return firebase.firestore().collection('users').doc(uid); }
 function cloudWarn(e) { console.error('Firestore', e); alert('البيانات اتحفظت على الجهاز ده بس، ومقدرناش نزامنها مع حسابك.'); }
 async function syncUser(u) {
@@ -343,7 +370,7 @@ function logoutAll() {
   renderUser(); closeModal();
 }
 function renderUser() {
-  const u = JSON.parse(localStorage.getItem('qUser') || 'null');
+  const u = readSavedProfile();
   const btn = document.getElementById('authBtn');
   if (u && (u.name || u.email)) {
     btn.textContent = '👤 ' + (u.name || u.email.split('@')[0]);if(u.photo){const img=document.createElement('img');img.src=u.photo;img.className='avatar-mini';img.alt='';btn.prepend(img);}document.getElementById('avatarPreview').src=u.photo||avatarDefault;
@@ -699,7 +726,6 @@ applyFadl();
 localAzkar.evening.items.forEach((it,i)=>{if(!it.fadl&&localAzkar.morning.items[i]&&localAzkar.morning.items[i].fadl)it.fadl=localAzkar.morning.items[i].fadl;});
 
 
-// إشعار داخلي عند إتمام ختمة القرآن فقط
 function showToast(t,b){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.innerHTML='<strong>'+t+'</strong><br>'+b;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),10000);}
 
 const idxItems = [
