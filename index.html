@@ -80,9 +80,6 @@ body.light{--text:#092119;--muted:#365d50}
 .mushaf-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center;margin:15px 0}
 .mushaf-toolbar .inp{max-width:120px;margin:0}.book-reader{border:1px solid var(--gold);border-radius:16px;padding:20px;background:var(--card2);margin-top:14px}.book-reader h3{color:var(--gold)}
 .fadl{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card2);border-inline-start:3px solid var(--gold);color:var(--text);font-size:.92rem;line-height:1.8}
-.rem-box{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)}
-.rem-chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:600;color:#f3f7f5;cursor:pointer}
-.rem-chk input{width:18px;height:18px;accent-color:var(--gold)}
 #toast{position:fixed;bottom:16px;inset-inline:16px;max-width:460px;margin:auto;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;z-index:200;color:var(--text);line-height:1.8}
 #toast.show{opacity:1;transform:none}
 </style>
@@ -223,13 +220,7 @@ body.light{--text:#092119;--muted:#365d50}
     <p class="prayer-next" id="prayerNext" aria-live="polite">جارٍ جلب المواقيت...</p>
     <div class="prayer-grid" id="prayerGrid"></div>
     <p class="small-note" id="prayerDate"></p>
-    <div class="rem-box">
-     <p id="fastToday" class="small-note"></p>
-     <label class="rem-chk"><input type="checkbox" id="remPrayer" onchange="setRem('prayer',this.checked)"> تذكير الصلاة قبل 10 دقايق</label><label class="rem-chk"><input type="checkbox" id="remFast" onchange="setRem('fast',this.checked)"> تذكير أيام الصيام والأيام البيض</label>
-     <p class="small-note" id="remStatus"></p>
-     <p class="small-note">التذكيرات تعمل والصفحة مفتوحة فقط.</p>
-    </div>
-    <p class="small-note">الأوقات تقريبية وقد تختلف عن توقيت المسجد المحلي.</p>
+<p class="small-note">الأوقات تقريبية وقد تختلف عن توقيت المسجد المحلي.</p>
    </section>
    <div class="daily">
     <div class="dcard">
@@ -708,46 +699,8 @@ applyFadl();
 localAzkar.evening.items.forEach((it,i)=>{if(!it.fadl&&localAzkar.morning.items[i]&&localAzkar.morning.items[i].fadl)it.fadl=localAzkar.morning.items[i].fadl;});
 
 
-// ---- reminders: prayer (10 min before) and fasting days ----
-const PR_KEYS=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-const PR_AR={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
-function remState(){try{return Object.assign({prayer:false,fast:false,sent:{}},JSON.parse(localStorage.getItem('rem')||'{}'));}catch(e){return {prayer:false,fast:false,sent:{}};}}
-function remSave(st){localStorage.setItem('rem',JSON.stringify(st));}
+// إشعار داخلي عند إتمام ختمة القرآن فقط
 function showToast(t,b){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.innerHTML='<strong>'+t+'</strong><br>'+b;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),10000);}
-function notify(t,b){showToast(t,b);if('Notification' in window&&Notification.permission==='granted'){try{new Notification(t,{body:b,lang:'ar',dir:'rtl',tag:t});}catch(e){}}}
-function cairoParts(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=k=>p.find(x=>x.type===k).value;return {key:g('year')+'-'+g('month')+'-'+g('day'),sec:(+g('hour'))*3600+(+g('minute'))*60+(+g('second'))};}
-function hijriToday(){const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',timeZone:'Africa/Cairo'}).formatToParts(new Date());const g=k=>+p.find(x=>x.type===k).value;return {d:g('day'),m:g('month')};}
-function fastingToday(key){const [y,mo,da]=key.split('-').map(Number);const wd=new Date(Date.UTC(y,mo-1,da)).getUTCDay();const h=hijriToday();const out=[];
-  if(wd===1||wd===4)out.push({t:'🌙 اليوم صيام '+(wd===1?'الاثنين':'الخميس'),b:'تُعرض الأعمال يوم الاثنين والخميس، وكان النبي ﷺ يحب أن يُعرض عمله وهو صائم. (الترمذي)'});
-  if(h.d>=13&&h.d<=15)out.push({t:'🌙 اليوم من الأيام البيض ('+h.d+' من الشهر الهجري)',b:'قال ﷺ: «صيام ثلاثة أيام من كل شهر صيام الدهر». (البخاري ومسلم)'});
-  if(h.m===1&&h.d===9)out.push({t:'🌙 اليوم تاسوعاء',b:'قال ﷺ: «لئن بقيت إلى قابل لأصومن التاسع». (مسلم)'});
-  if(h.m===1&&h.d===10)out.push({t:'🌙 اليوم عاشوراء',b:'قال ﷺ: «صيام يوم عاشوراء أحتسب على الله أن يكفر السنة التي قبله». (مسلم)'});
-  return out;}
-let lastFastLine='';
-function checkReminders(){
-  const st=remState(); const c=cairoParts();
-  const kept={}; Object.keys(st.sent).forEach(k=>{if(k.startsWith(c.key))kept[k]=1;}); st.sent=kept;
-  let changed=false;
-  if(st.prayer&&prayerState){PR_KEYS.forEach(k=>{const m=toMinutes(prayerState.times[k]);if(m===null)return;const target=m*60-600;const id=c.key+':'+k;
-    if(c.sec>=target&&c.sec<target+90&&!st.sent[id]){st.sent[id]=1;changed=true;notify('🕌 بقي 10 دقايق على صلاة '+PR_AR[k],'قم وتوضأ وتوجه للصلاة. أول ما يُحاسب عليه العبد يوم القيامة الصلاة. (الترمذي) وقال ﷺ: «بين الرجل وبين الشرك والكفر ترك الصلاة». (مسلم)');}});}
-  const fasts=fastingToday(c.key);
-  if(st.fast&&c.sec>=6*3600&&!st.sent[c.key+':fast']){st.sent[c.key+':fast']=1;changed=true;if(fasts.length)notify(fasts.map(x=>x.t).join(' • '),fasts.map(x=>x.b).join(' '));}
-  if(changed)remSave(st);
-  const line=fasts.length?'اليوم: '+fasts.map(x=>x.t.replace('🌙 ','').replace('اليوم ','')).join(' • ')+' (حسب التقويم الفلكي، وراجع دار الإفتاء).':'';
-  if(line!==lastFastLine){lastFastLine=line;const fe=document.getElementById('fastToday');if(fe)fe.textContent=line;}
-}
-function remStatusText(on){
-  if(!('Notification' in window))return 'المتصفح ما بيدعمش الإشعارات، فالتذكيرات هتظهر داخل الصفحة وقت ما تكون مفتوحة.';
-  if(Notification.permission==='denied')return 'الإشعارات مقفولة في المتصفح، فالتذكيرات هتظهر داخل الصفحة بس.';
-  if(Notification.permission==='granted')return on?'الإشعارات مفعلة، والتذكيرات هتوصلك وأنت على الموقع.':'';
-  return 'وافق على الإشعارات عشان توصلك التذكيرات.';
-}
-function setRem(k,on){const st=remState();st[k]=on;remSave(st);
-  if(on&&'Notification' in window&&Notification.permission==='default'){Notification.requestPermission().then(()=>{document.getElementById('remStatus').textContent=remStatusText(true);});}
-  document.getElementById('remStatus').textContent=remStatusText(on);
-  if(on)checkReminders();}
-function restoreRem(){const st=remState();document.getElementById('remPrayer').checked=!!st.prayer;document.getElementById('remFast').checked=!!st.fast;document.getElementById('remStatus').textContent=remStatusText(st.prayer||st.fast);}
-restoreRem(); setTimeout(()=>{checkReminders(); setInterval(checkReminders,1000);},0);
 
 const idxItems = [
   { t: "📻 البث المباشر للإذاعة", f: () => goTab('radio', document.querySelectorAll('.tab')[0]) },
