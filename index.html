@@ -136,6 +136,21 @@ body.light{--text:#092119;--muted:#365d50}
     </div>
    </div>
    <div id="sec-quran" class="sec">
+    <div class="card" id="wirdCard">
+     <h3 style="color:var(--gold);margin-bottom:8px">🌿 ورد القرآن اليومي</h3>
+     <div class="mushaf-toolbar">
+      <label>صفحات كل يوم <input class="inp" id="wirdN" type="number" min="1" max="604" onchange="wirdSet()"></label>
+      <label>ابدأ من صفحة <input class="inp" id="wirdNext" type="number" min="1" max="604" onchange="wirdSet()"></label>
+     </div>
+     <p id="wirdInfo" style="text-align:center" aria-live="polite"></p>
+     <progress id="wirdBar" max="604" style="width:100%;accent-color:var(--gold)"></progress>
+     <p class="small-note" id="wirdStats" style="text-align:center"></p>
+     <div class="mushaf-toolbar">
+      <button class="btn" type="button" onclick="wirdOpen()">📖 افتح الورد</button>
+      <button class="btn btn-gold" type="button" onclick="wirdDone()">✅ خلصت الورد</button>
+      <button class="btn" type="button" id="wirdUndoBtn" onclick="wirdUndo()">↩ تراجع</button>
+     </div>
+    </div>
     <div class="card">
      <h3 style="color:var(--gold);margin-bottom:8px">📖 المصحف الشريف والتفسير الميسر</h3>
      <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">اختر السورة واضغط على أي آية لعرض التفسير الميسر فوراً</p>
@@ -320,8 +335,12 @@ async function syncUser(u) {
   let data = { name: local.name || u.displayName || '', email: u.email || '', dob: local.dob || '', photo: local.photo || u.photoURL || '' };
   try {
     const snap = await userDoc(u.uid).get();
-    if (snap.exists) data = snap.data();
-    else await userDoc(u.uid).set(data);
+    const cloud = snap.exists ? snap.data() : {};
+    const { wird, ...profile } = cloud;
+    if (wird) wirdFromCloud(wird);
+    else if (wirdGet().at) await userDoc(u.uid).set({ wird: wirdGet() }, { merge: true });
+    if (profile.email) data = profile;
+    else await userDoc(u.uid).set(data, { merge: true });
   } catch (e) { console.error('Firestore', e); }
   if (!fbAuth.currentUser || fbAuth.currentUser.uid !== u.uid) return;
   try { localStorage.setItem('qUser', JSON.stringify({ ...data, uid: u.uid })); } catch (e) {}
@@ -348,12 +367,13 @@ function saveLocalAcc() {
   const user = fbAuth && fbAuth.currentUser;
   if (user) {
     const { uid, ...data } = JSON.parse(localStorage.getItem('qUser'));
-    try { userDoc(user.uid).set(data).catch(cloudWarn); } catch (e) { cloudWarn(e); }
+    try { userDoc(user.uid).set(data,{merge:true}).catch(cloudWarn); } catch (e) { cloudWarn(e); }
   }
   renderUser(); closeModal();
 }
 function logoutAll() {
   localStorage.removeItem('qUser');
+  localStorage.removeItem('wird'); wirdShow();
   if (fbAuth) fbAuth.signOut().catch(()=>{});
   renderUser(); closeModal();
 }
@@ -824,5 +844,38 @@ nav.tabs .tab{flex:0 0 auto;font-size:1rem}
 }
 </style>
 <style>#libView a,#sec-library a{color:var(--gold2)}</style>
+<script>
+const wirdDef={n:4,next:1,khatma:0,days:0,last:'',prev:null,at:0};
+function wirdGet(){try{return Object.assign({},wirdDef,JSON.parse(localStorage.getItem('wird')||'{}'));}catch(e){return {...wirdDef};}}
+function wirdSave(w){
+  w.at=Date.now();localStorage.setItem('wird',JSON.stringify(w));wirdShow();
+  const u=fbAuth&&fbAuth.currentUser;
+  if(u){try{userDoc(u.uid).set({wird:w},{merge:true}).catch(e=>console.error(e));}catch(e){console.error(e);}}
+}
+function wirdShow(){
+  const w=wirdGet(),end=Math.min(604,w.next+w.n-1),done=w.last===cairoDay().iso;
+  document.getElementById('wirdN').value=w.n;document.getElementById('wirdNext').value=w.next;
+  document.getElementById('wirdInfo').textContent=(done?'✅ خلصت ورد النهارده. الورد الجاي: ':'ورد النهارده: ')+(end>w.next?'من صفحة '+w.next+' إلى '+end:'صفحة '+w.next);
+  document.getElementById('wirdBar').value=w.next-1;
+  document.getElementById('wirdStats').textContent='قرأت '+(w.next-1)+' من 604 صفحة • أيام القراءة: '+w.days+' • الختمات: '+w.khatma;
+  document.getElementById('wirdUndoBtn').style.display=w.prev?'':'none';
+}
+function wirdSet(){
+  const w=wirdGet(),clamp=(v,d)=>{v=Math.trunc(Number(v));return v>=1&&v<=604?v:d;};
+  w.n=clamp(document.getElementById('wirdN').value,w.n);w.next=clamp(document.getElementById('wirdNext').value,w.next);w.prev=null;wirdSave(w);
+}
+function wirdDone(){
+  const w=wirdGet(),today=cairoDay().iso;
+  w.prev={next:w.next,khatma:w.khatma,days:w.days,last:w.last};
+  if(w.last!==today)w.days++;
+  w.last=today;w.next+=w.n;
+  if(w.next>604){w.khatma++;w.next=1;showToast('🎉 مبارك','ختمت القرآن، تقبل الله منك.');}
+  wirdSave(w);
+}
+function wirdUndo(){const w=wirdGet();if(!w.prev)return;Object.assign(w,w.prev);w.prev=null;wirdSave(w);}
+function wirdOpen(){loadMushafPage(wirdGet().next);document.getElementById('mushafStatus').scrollIntoView({behavior:'smooth'});}
+function wirdFromCloud(w){if(w&&w.at>wirdGet().at){localStorage.setItem('wird',JSON.stringify(w));wirdShow();}}
+wirdShow();
+</script>
 </body>
 </html>
