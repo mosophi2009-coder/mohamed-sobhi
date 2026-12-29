@@ -734,7 +734,7 @@ function setRem(k,on){const st=remState();st[k]=on;remSave(st);
   document.getElementById('remStatus').textContent=remStatusText(on);
   if(on)checkReminders();}
 function restoreRem(){const st=remState();document.getElementById('remPrayer').checked=!!st.prayer;document.getElementById('remFast').checked=!!st.fast;document.getElementById('remStatus').textContent=remStatusText(st.prayer||st.fast);}
-restoreRem(); checkReminders(); setInterval(checkReminders,1000);
+restoreRem(); setTimeout(()=>{checkReminders(); setInterval(checkReminders,1000);},0);
 
 const idxItems = [
   { t: "📻 البث المباشر للإذاعة", f: () => goTab('radio', document.querySelectorAll('.tab')[0]) },
