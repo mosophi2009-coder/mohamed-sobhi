@@ -156,7 +156,7 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
 <style>.daily-action{display:inline-block;margin-top:14px;font-family:Cairo,sans-serif!important;font-size:1rem!important;padding:10px 18px!important}.daily .dcard .daily-action{min-height:44px}.daily .daily-dua .daily-action{margin-inline:auto}</style></head>
  <body>
   <header>
-   <button type="button" class="brand" onclick="location.reload()" aria-label="تحديث الصفحة" title="تحديث الصفحة">📻 إذاعة القرآن الكريم</button>
+   <div class="brand-row"><button type="button" id="menuBtn" aria-label="فهرس الموقع" aria-expanded="false">☰</button><button type="button" class="brand" onclick="location.reload()" aria-label="تحديث الصفحة" title="تحديث الصفحة">📻 إذاعة القرآن الكريم</button></div>
    <div class="top-actions">
     <span class="badge-h" id="hDate">📅 التقويم الهجري</span> <button class="btn" id="thBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" title="تبديل المظهر">☀️</button> <button class="btn btn-gold" id="authBtn" onclick="openModal()">👤 ملفي</button>
    </div>
@@ -972,6 +972,67 @@ function wirdUndo(){const w=wirdGet();if(!w.prev)return;Object.assign(w,w.prev);
 function wirdOpen(){loadMushafPage(wirdGet().next);document.getElementById('mushafStatus').scrollIntoView({behavior:'smooth'});}
 function wirdFromCloud(w){if(w&&w.at>wirdGet().at){localStorage.setItem('wird',JSON.stringify(w));wirdShow();}}
 wirdShow();
+</script>
+<script>
+/* آيات الأدعية: طلب واحد في كل مرة، إعادة محاولة، مصدر احتياطي، وحفظ على الجهاز */
+(function(){
+  const primary=window.loadVerse; let chain=Promise.resolve();
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  async function backup(ref){
+    const [sur,range]=ref.split(':'),[a,b]=range.split('-').map(Number),out=[];
+    for(let n=a;n<=(b||a);n++){
+      const r=await fetch('https://api.quran.com/api/v4/quran/verses/uthmani?verse_key='+sur+':'+n);if(!r.ok)throw Error();
+      const j=await r.json();out.push(j.verses[0].text_uthmani+' ﴿'+n+'﴾');
+    }
+    return out.join(' ');
+  }
+  window.loadVerse=function(ref,node){
+    let saved=null;try{saved=localStorage.getItem('v:'+ref);}catch(e){}
+    if(saved){node.textContent=saved;return;}
+    chain=chain.then(async()=>{
+      const keep=()=>{try{localStorage.setItem('v:'+ref,node.textContent);}catch(e){}};
+      for(let i=0;i<2;i++){
+        await primary(ref,node);
+        if(!node.textContent.startsWith('تعذر')){keep();return;}
+        await sleep(1200);
+      }
+      try{node.textContent=await backup(ref);keep();}catch(e){}
+    }).catch(e=>console.error(e));
+  };
+})();
+</script>
+<style>
+.brand-row{display:flex;align-items:center;gap:10px}
+#menuBtn{font-size:1.7rem;line-height:1;background:var(--card2);color:var(--gold2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer}
+dialog.panel{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px;width:min(92vw,440px);max-height:85vh}
+dialog.panel::backdrop{background:rgba(0,0,0,.6)}
+dialog.panel .btn{display:block;width:100%;text-align:start;margin:6px 0;text-decoration:none}
+#sideMenu{margin:0 0 0 auto;margin-inline:0 auto;height:100%;max-height:100%;border-radius:0;width:min(82vw,340px)}
+nav.tabs .tab:last-child{display:none}
+@media(max-width:700px){
+.identity-hero{margin:10px 12px 0!important;padding:14px 18px!important}
+.identity-hero h1{font-size:1.45rem!important}
+.identity-hero p,.identity-hero .hero-kicker,.identity-hero .hero-rule,.identity-hero:before{display:none}
+}
+</style>
+<dialog class="panel" id="sideMenu" aria-label="فهرس الموقع"><button class="btn btn-gold" type="button" onclick="this.closest('dialog').close()">✕ إغلاق</button><div id="menuList"></div></dialog>
+<dialog class="panel" id="privacy" aria-label="الخصوصية"><h3 style="color:var(--gold)">الخصوصية</h3>
+<p><b>بنحفظ إيه؟</b> لو دخلت بجوجل: اسمك وبريدك، وتاريخ ميلادك وصورتك لو ضفتهم، وتقدمك في ورد القرآن. بتتحفظ على Firebase (خدمة من جوجل) وعلى جهازك. من غير دخول بتتحفظ على جهازك بس.</p>
+<p><b>ليه؟</b> عشان تلاقي ملفك ووردك على أي جهاز.</p>
+<p><b>خدمات خارجية:</b> البث والمصحف والأحاديث والمواقيت بتيجي من مواقع تانية، وممكن تسجّل بيانات تقنية زي عنوان IP.</p>
+<p><b>مسح بياناتك:</b> تسجيل الخروج بيمسح من الجهاز بس. للمسح النهائي ابعتلنا على واتساب 01062906883 ومعاك بريدك.</p>
+<button class="btn btn-gold" type="button" onclick="this.closest('dialog').close()">إغلاق</button></dialog>
+<script>
+(function(){
+  const menu=document.getElementById('sideMenu'),btn=document.getElementById('menuBtn'),list=document.getElementById('menuList');
+  function add(label,fn){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.onclick=()=>{menu.close();fn();};list.appendChild(b);}
+  idxItems.forEach(x=>add(x.t,x.f));
+  add('🔒 الخصوصية',()=>document.getElementById('privacy').showModal());
+  add('✏️ بلّغ عن خطأ',()=>window.open('https://wa.me/201062906883?text='+encodeURIComponent('وجدت خطأ في الموقع: '),'_blank','noopener'));
+  btn.onclick=()=>{menu.showModal();btn.setAttribute('aria-expanded','true');};
+  menu.addEventListener('close',()=>btn.setAttribute('aria-expanded','false'));
+  menu.addEventListener('click',e=>{if(e.target===menu)menu.close();});
+})();
 </script>
 </body>
 </html>
