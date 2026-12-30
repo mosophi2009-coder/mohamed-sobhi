@@ -1028,7 +1028,8 @@ nav.tabs .tab:last-child{display:none}
   function add(label,fn){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.onclick=()=>{menu.close();fn();};list.appendChild(b);}
   idxItems.forEach(x=>add(x.t,x.f));
   add('🔒 الخصوصية',()=>document.getElementById('privacy').showModal());
-  add('✏️ بلّغ عن خطأ',()=>window.open('https://wa.me/201062906883?text='+encodeURIComponent('وجدت خطأ في الموقع: '),'_blank','noopener'));
+  const rep=document.createElement('a');rep.className='btn';rep.textContent='✏️ بلّغ عن خطأ';rep.target='_blank';rep.rel='noopener noreferrer';
+  rep.href='https://wa.me/201062906883?text='+encodeURIComponent('وجدت خطأ في الموقع: ');list.appendChild(rep);
   btn.onclick=()=>{menu.showModal();btn.setAttribute('aria-expanded','true');};
   menu.addEventListener('close',()=>btn.setAttribute('aria-expanded','false'));
   menu.addEventListener('click',e=>{if(e.target===menu)menu.close();});
