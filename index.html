@@ -87,7 +87,73 @@ body.light{--text:#092119;--muted:#365d50}
   
   
   
- </head>
+ <style>
+/* Mohammad Sobhi | visual identity refresh: all existing functionality retained */
+:root{--bg:#091a16;--card:#112820;--card2:#18362b;--text:#f6f3e9;--muted:#bac9c1;--gold:#d7b96a;--gold2:#f0d898;--border:rgba(215,185,106,.18);--shadow:0 8px 30px rgba(0,0,0,.16)}
+body.light{--bg:#f5f2e9;--card:#fffefa;--card2:#edf0e8;--text:#19362b;--muted:#52675b;--gold:#967024;--gold2:#b28b39;--border:rgba(80,100,75,.18);--shadow:0 8px 24px rgba(32,50,38,.06)}
+body{font-size:16px;line-height:1.85;letter-spacing:0;background:var(--bg)}
+header{padding:14px clamp(18px,4vw,55px);box-shadow:none;border-bottom:1px solid var(--border);background:var(--card)}
+.brand{font-size:1.15rem;letter-spacing:.1px;color:var(--gold2)}
+.identity-hero{max-width:1120px;margin:32px auto 8px;padding:clamp(27px,5vw,60px);border-radius:22px;background:linear-gradient(120deg,rgba(215,185,106,.085),transparent 65%),var(--card);border:1px solid var(--border);position:relative;overflow:hidden}
+.identity-hero:before{content:'۞';position:absolute;left:6%;top:-45px;font-family:serif;font-size:200px;color:var(--gold);opacity:.075;pointer-events:none}
+.hero-kicker{font-size:.82rem;font-weight:800;letter-spacing:1.4px;color:var(--gold2);margin-bottom:12px}
+.identity-hero h1{font-family:'Aref Ruqaa','Amiri',serif;font-size:clamp(2.1rem,4vw,3.7rem);line-height:1.5;font-weight:700;color:var(--text);max-width:760px}
+.identity-hero p{color:var(--muted);font-size:1.05rem;max-width:700px;margin:12px 0 20px}
+.hero-rule{width:58px;height:2px;background:var(--gold);margin-bottom:16px}
+.hero-dedication{color:var(--gold2);font-size:.93rem}
+nav.tabs{max-width:1120px;justify-content:flex-start;gap:7px;padding:18px 0 10px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.tab{border-radius:9px!important;padding:10px 15px!important;font-weight:700!important;box-shadow:none!important}
+.tab.active{background:var(--gold)!important;color:#12271d!important;border-color:var(--gold)!important}
+.container{max-width:1120px!important}
+.card,.prayer-card{border-radius:17px!important;box-shadow:none!important;border:1px solid var(--border)!important}
+.btn{border-radius:9px;font-size:.95rem;padding:9px 15px}
+h2,h3{letter-spacing:0;line-height:1.6}
+.qf{font-size:1.55rem;line-height:2.35}
+input,select{font-size:1rem}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+@media(max-width:700px){.identity-hero{margin:14px 12px 0;padding:26px 22px}.identity-hero:before{font-size:130px;top:0}.identity-hero h1{font-size:2rem}nav.tabs{padding:12px;gap:6px}.tab{padding:9px 12px!important;font-size:.88rem!important}}
+</style>
+ <style id="readable-clock-date">
+/* Larger, clearer Cairo date and live clock; no functional changes. */
+header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font-size:1.12rem!important;line-height:1.9!important;font-weight:800!important;padding:10px 18px!important;letter-spacing:0!important;color:var(--gold2)!important;max-width:100%;white-space:normal;text-align:center;font-variant-numeric:tabular-nums}
+@media(min-width:1100px){header .top-actions #hDate.badge-h{font-size:1.25rem!important}}
+@media(max-width:700px){header .top-actions{width:100%;justify-content:center}header .top-actions #hDate.badge-h{order:-1;flex-basis:100%;font-size:1.05rem!important;padding:9px 12px!important}header{justify-content:center}}
+</style>
+<style id="prayer-visual-refresh">
+/* Prayer timetable: calmer hierarchy, larger times, clear next prayer. */
+#prayerCard.prayer-card{background:linear-gradient(145deg,#173c31 0%,#102a24 70%);padding:clamp(20px,3.4vw,38px)!important;border:1px solid rgba(215,185,106,.45)!important;border-radius:24px!important;position:relative;overflow:hidden;margin:30px 0!important;color:#f7f5ec}
+#prayerCard:before{content:'۞';position:absolute;left:-8px;top:-72px;font:240px/1 serif;color:#d7b96a;opacity:.055;pointer-events:none}
+#prayerCard h3{font-family:'Aref Ruqaa','Cairo',sans-serif;font-size:clamp(1.6rem,2.5vw,2.15rem);color:#f0d898;margin-bottom:8px}
+#prayerCard #prayerPlace{font-size:.98rem;color:#c4d6cb;margin-bottom:15px}
+#prayerCard #prayerNext{background:rgba(215,185,106,.11);border:1px solid rgba(215,185,106,.38);color:#f6df9a;border-radius:15px;padding:15px 18px;font-family:'Cairo',sans-serif;font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.9;margin:18px 0;font-variant-numeric:tabular-nums}
+#prayerCard .prayer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 24px}
+#prayerCard .prayer-cell{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:18px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:'Cairo',sans-serif;font-size:1.12rem;line-height:1.6;transition:background .2s,border-color .2s;font-variant-numeric:tabular-nums}
+#prayerCard .prayer-cell span:first-child{font-size:1.7rem;line-height:1.3}
+#prayerCard .prayer-cell strong{font-size:1.2rem;color:#f2d88d}
+#prayerCard .prayer-cell span:last-child{font-weight:800;font-size:1.2rem;color:#fff}
+#prayerCard .prayer-cell.active{background:rgba(215,185,106,.18);border:2px solid #e4c66d;box-shadow:inset 0 0 0 1px rgba(215,185,106,.12)}
+#prayerCard .prayer-controls{padding-top:18px;border-top:1px solid rgba(255,255,255,.13);gap:12px}
+#prayerCard .prayer-controls label{color:#e1e8e0}
+#prayerCard .inp,#prayerCard select{background:#193b31;color:#fff;border-color:rgba(215,185,106,.28);min-height:44px}
+@media(min-width:960px){#prayerCard .prayer-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:540px){#prayerCard .prayer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#prayerCard .prayer-cell{padding:14px 6px}#prayerCard .prayer-cell strong,#prayerCard .prayer-cell span:last-child{font-size:1.08rem}}
+</style>
+<style id="daily-editorial-layout">
+/* Distinctive editorial blocks, readable Arabic and responsive spacing. */
+.daily{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:16px!important;margin:34px 0!important;align-items:stretch}
+.daily .dcard{grid-column:span 6;min-width:0;position:relative;overflow:hidden;padding:clamp(22px,3vw,34px)!important;border-radius:20px!important;border:1px solid var(--border)!important;box-shadow:none!important}
+.daily .dcard h4{font-family:'Cairo',sans-serif!important;font-size:1.28rem!important;font-weight:800!important;margin:0 0 19px!important;line-height:1.65;color:var(--gold2)!important}
+.daily .dcard p{overflow-wrap:anywhere;white-space:normal}
+.daily .daily-verse{grid-column:span 7;background:linear-gradient(135deg,rgba(215,185,106,.12),transparent 72%),var(--card)!important;border-top:3px solid var(--gold)!important}
+.daily .daily-verse #dAyah{font-family:'Amiri',serif!important;font-size:clamp(1.8rem,2.8vw,2.35rem)!important;line-height:2.05!important;color:var(--text);font-weight:600}
+.daily .daily-hadith{grid-column:span 5;background:var(--card2)!important;border-right:4px solid var(--gold)!important}
+.daily .daily-hadith #dHadith{font-family:'Cairo',sans-serif!important;font-size:1.16rem!important;line-height:2.1!important;font-weight:600!important;max-height:360px;overflow:auto;padding-inline-end:8px;color:var(--text)}
+.daily .daily-dua{grid-column:span 12;background:linear-gradient(120deg,rgba(215,185,106,.075),transparent 55%),var(--card)!important;text-align:center;border:1px solid rgba(215,185,106,.38)!important;padding-block:28px!important}
+.daily .daily-dua #dDua{font-family:'Amiri',serif!important;font-size:clamp(1.75rem,2.7vw,2.2rem)!important;line-height:2.05!important;max-width:760px;margin:0 auto;color:var(--text)}
+.daily .dcard .small-note{font-family:'Cairo',sans-serif;font-size:.91rem!important;line-height:1.8;color:var(--muted);margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+@media(max-width:800px){.daily .dcard,.daily .daily-verse,.daily .daily-hadith,.daily .daily-dua{grid-column:span 12}.daily{gap:12px!important}.daily .dcard{padding:22px!important}.daily .daily-hadith #dHadith{max-height:310px}}
+</style>
+<style>.daily-action{display:inline-block;margin-top:14px;font-family:Cairo,sans-serif!important;font-size:1rem!important;padding:10px 18px!important}.daily .dcard .daily-action{min-height:44px}.daily .daily-dua .daily-action{margin-inline:auto}</style></head>
  <body>
   <header>
    <button type="button" class="brand" onclick="location.reload()" aria-label="تحديث الصفحة" title="تحديث الصفحة">📻 إذاعة القرآن الكريم</button>
@@ -95,8 +161,9 @@ body.light{--text:#092119;--muted:#365d50}
     <span class="badge-h" id="hDate">📅 التقويم الهجري</span> <button class="btn" id="thBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" title="تبديل المظهر">☀️</button> <button class="btn btn-gold" id="authBtn" onclick="openModal()">👤 ملفي</button>
    </div>
   </header>
+<section class="identity-hero" aria-label="مقدمة الموقع"><div class="hero-kicker">مساحة للسكينة والذكر</div><h1>القرآن أقرب إليك، في كل وقت.</h1><p>استمع لإذاعة القرآن الكريم من القاهرة، واقرأ وردك، وتابع أذكارك في مكان واحد، بهدوء وبساطة.</p><div class="hero-rule"></div><span class="hero-dedication">صدقة جارية على روح جدتي، رحمها الله وأسكنها فسيح جناته.</span></section>
   <nav class="tabs">
-   <button class="tab active" onclick="goTab('radio',this)">📻 الإذاعة</button> <button class="tab" onclick="goTab('azkar',this)">📿 الأذكار</button> <button class="tab" onclick="goTab('quran',this)">📖 المصحف والتفسير</button> <button class="tab" onclick="goTab('hadith',this)">📚 مكتبة الحديث</button> <button class="tab" onclick="goTab('library',this)">📚 المكتبة الإسلامية</button> <button class="tab" onclick="goTab('dreams',this)">🌙 تفسير الأحلام</button> <button class="tab" onclick="goTab('duas',this)">🤲 الأدعية</button> <button class="tab" onclick="goTab('index',this)">📑 فهرس الموقع</button>
+   <button class="tab active" onclick="goTab('radio',this)">الإذاعة</button> <button class="tab" onclick="goTab('azkar',this)">الأذكار</button> <button class="tab" onclick="goTab('quran',this)">المصحف والتفسير</button> <button class="tab" onclick="goTab('hadith',this)">مكتبة الحديث</button> <button class="tab" onclick="goTab('library',this)">المكتبة الإسلامية</button> <button class="tab" onclick="goTab('dreams',this)">تفسير الأحلام</button> <button class="tab" onclick="goTab('duas',this)">الأدعية</button> <button class="tab" onclick="goTab('index',this)">فهرس الموقع</button>
   </nav>
   <div class="container">
    <div id="sec-radio" class="sec active">
@@ -222,18 +289,18 @@ body.light{--text:#092119;--muted:#365d50}
     <p class="small-note" id="prayerDate"></p>
 <p class="small-note">الأوقات تقريبية وقد تختلف عن توقيت المسجد المحلي.</p>
    </section>
-   <div class="daily">
-    <div class="dcard">
+   <div class="daily" aria-label="مختارات اليوم">
+    <div class="dcard daily-verse">
      <h4>📖 آية اليوم</h4>
-     <p class="qf" id="dAyah" style="font-size:1.2rem"></p>
+     <p class="qf" id="dAyah" style="font-size:inherit"></p><p class="small-note" id="dAyahSource"></p><button class="btn btn-gold daily-action" type="button" onclick="dailyOpenAyah()">اقرأ الآية في المصحف ←</button>
     </div>
-    <div class="dcard">
+    <div class="dcard daily-hadith">
      <h4>📜 حديث اليوم</h4>
-     <p id="dHadith" style="font-size:.95rem"></p>
+     <p id="dHadith" style="font-size:inherit"></p><p class="small-note" id="dHadithSource"></p><button class="btn btn-gold daily-action" type="button" onclick="dailyOpenHadith()">اقرأ الحديث في المكتبة ←</button>
     </div>
-    <div class="dcard">
+    <div class="dcard daily-dua">
      <h4>🤲 دعاء اليوم</h4>
-     <p class="qf" id="dDua" style="font-size:1.2rem"></p>
+     <p class="qf" id="dDua" style="font-size:inherit"></p><p class="small-note">من مجموعة الأدعية المختارة، تتكرر دوريًا</p><button class="btn btn-gold daily-action" type="button" onclick="dailyOpenDuas()">تصفح الأدعية ←</button>
     </div>
    </div>
   </div>
@@ -702,7 +769,19 @@ function renderDreams(arr){
 }
 renderDreams(dreams);
 extraData.dua_cats.forEach(c=>duaCats.push(c));
+
+// More Quranic supplications. Text is fetched verbatim from the Quran API.
+const expandedQuranDuas = {"أدعية الأنبياء في القرآن": ["2:127", "2:128", "2:129", "7:23", "7:47", "7:89", "10:85", "10:86", "11:47", "12:101", "14:35", "14:40", "14:41", "19:4", "20:25", "20:26", "20:27", "20:28", "21:83", "21:87", "21:89", "23:29", "23:97", "23:98", "26:83", "26:84", "26:85", "26:86", "26:87", "27:19", "28:16", "28:21", "28:24", "37:100", "38:35", "54:10", "60:4", "60:5", "66:11", "71:28"], "أدعية المغفرة والرحمة": ["2:286", "3:8", "3:16", "3:147", "3:193", "3:194", "7:151", "7:155", "7:156", "18:10", "23:109", "23:118", "40:7", "40:8", "59:10"], "أدعية الثبات والهداية": ["2:250", "2:286", "3:8", "3:53", "3:147", "3:191", "3:193", "7:126", "10:85", "18:10", "20:114", "23:94", "25:74", "46:15"], "أدعية الأسرة والذرية": ["2:128", "3:38", "14:35", "14:40", "14:41", "17:24", "19:5", "25:74", "37:100", "46:15", "71:28"]};
+const quranDuaCategory=duaCats.find(c=>c.k==='quran');
+if(quranDuaCategory){
+ const seen=new Set(quranDuaCategory.items.filter(x=>x.ref).map(x=>x.ref));
+ Object.values(expandedQuranDuas).flat().forEach(ref=>{if(!seen.has(ref)){quranDuaCategory.items.push({ref,src:'القرآن الكريم، '+ref});seen.add(ref);}});
+}
+Object.entries(expandedQuranDuas).forEach(([title,refs],i)=>{
+ duaCats.push({k:'quran_extended_'+i,t:title,items:refs.map(ref=>({ref,src:'القرآن الكريم، '+ref}))});
+});
 renderDuaCats();
+
 Object.assign(localAzkar, extraData.az_new);
 ['mosque','home','food','salawat','tasbih','anger','rain'].forEach(k=>{
   azOrder.push(k);
@@ -801,10 +880,55 @@ loadPrayers();setInterval(updatePrayer,1000);
 const dAy = ["﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾","﴿وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا﴾","﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾","﴿وَقُلْ رَبِّ زِدْنِي عِلْمًا﴾"];
 const dHa = ["قال ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ».","قال ﷺ: «مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا».","قال ﷺ: «أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»."];
 const dDu = ["اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ.","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.","اللَّهُمَّ اشْرَحْ صُدُورَنَا وَيَسِّرْ أُمُورَنَا وَاغْفِرْ ذُنُوبَنَا."];
-const dy = new Date().getDate();
-document.getElementById('dAyah').textContent = dAy[dy % dAy.length];
-document.getElementById('dHadith').textContent = dHa[dy % dHa.length];
-document.getElementById('dDua').textContent = dDu[dy % dDu.length];
+// Daily selections use Cairo civil date, stable across users and years.
+const DAILY_EPOCH = Date.UTC(2026,0,1)/86400000;
+function cairoDailyKey(){
+ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const get=k=>Number(parts.find(p=>p.type===k).value);
+ return Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000)-DAILY_EPOCH;
+}
+function dailySet(id,text){document.getElementById(id).textContent=text;}
+let dailyLastKey=null;let currentDailyAyah=null,currentDailyHadith=null;
+async function updateDailyContent(){
+ const key=cairoDailyKey();if(key===dailyLastKey)return;dailyLastKey=key;currentDailyAyah=null;currentDailyHadith=null;
+ const day=((key%365)+365)%365;
+ // Supplications: only the existing reviewed short list, rotated honestly.
+ dailySet('dDua',dDu[day%dDu.length]);
+ dailySet('dAyah','جارٍ تحميل آية اليوم...');
+ dailySet('dHadith','جارٍ تحميل حديث اليوم...');
+ const ayahNumber=1+((day*17+76)%6236);
+ const hadithNumber=1+((day*19+102)%7000);
+ const tasks=[
+ fetch('https://api.alquran.cloud/v1/ayah/'+ayahNumber+'/quran-uthmani').then(r=>{if(!r.ok)throw Error('ayah');return r.json()}).then(j=>{
+   const a=j.data;if(!a||!a.text||!a.surah)throw Error('ayah');
+   currentDailyAyah={page:a.page,surah:a.surah.number,number:a.numberInSurah};dailySet('dAyah','﴿'+a.text+'﴾');
+   dailySet('dAyahSource',a.surah.name+'، الآية '+a.numberInSurah);
+ }).catch(()=>{dailySet('dAyah','تعذر تحميل الآية. تحقق من اتصال الإنترنت.');dailySet('dAyahSource','');}),
+ fetch('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/'+hadithNumber+'.json').then(r=>{if(!r.ok)throw Error('hadith');return r.json()}).then(j=>{
+   const h=j.hadiths&&j.hadiths[0];if(!h||!h.text)throw Error('hadith');
+   currentDailyHadith=Number(h.hadithnumber);dailySet('dHadith',h.text);dailySet('dHadithSource','صحيح البخاري، رقم '+h.hadithnumber);
+ }).catch(()=>{dailySet('dHadith','تعذر تحميل الحديث اليوم. تحقق من اتصال الإنترنت.');dailySet('dHadithSource','');})
+ ];await Promise.allSettled(tasks);
+}
+
+function dailyOpenAyah(){
+ if(!currentDailyAyah){alert('حمّل آية اليوم أولًا.');return;}
+ goTab('quran',document.querySelectorAll('.tab')[2]);
+ loadMushafPage(currentDailyAyah.page);
+ document.getElementById('sec-quran').scrollIntoView({behavior:'smooth'});
+}
+async function dailyOpenHadith(){
+ if(!currentDailyHadith){alert('حمّل حديث اليوم أولًا.');return;}
+ goTab('hadith',document.querySelectorAll('.tab')[3]);
+ curBook='bukhari';document.getElementById('hTitle').textContent='صحيح البخاري';
+ const view=document.getElementById('hView'),list=document.getElementById('hList');view.style.display='block';
+ list.textContent='جارٍ تحديد موضع الحديث...';
+ try{const arr=await hadithBook('bukhari');const ix=arr.findIndex(h=>Number(h.n)===currentDailyHadith);if(ix<0)throw Error('missing');curPage=Math.floor(ix/HB_PER)+1;fetchHadiths();}
+ catch(e){list.textContent='تعذر فتح الحديث داخل المكتبة حاليًا. تحقق من الاتصال بالإنترنت.';}
+}
+function dailyOpenDuas(){goTab('duas',document.querySelectorAll('.tab')[6]);document.getElementById('sec-duas').scrollIntoView({behavior:'smooth'});}
+
+updateDailyContent();setInterval(updateDailyContent,30000);
 </script>
  <style>
 #libCats .item{color:var(--text)}
