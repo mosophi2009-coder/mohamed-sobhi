@@ -1,16 +1,23 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
- <head>
-  <meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إذاعة القرآن الكريم من القاهرة | صدقة جارية على روح جدتي</title>
   <meta name="description" content="استمع لإذاعة القرآن الكريم من القاهرة، مع المصحف والأذكار والأدعية ومواقيت الصلاة. صدقة جارية.">
- <title>إذاعة القرآن الكريم من القاهرة | صدقة جارية على روح جدتي</title>
+  <meta name="theme-color" content="#112820">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="إذاعة القرآن الكريم من القاهرة | صدقة جارية على روح جدتي">
+  <meta property="og:description" content="استمع لإذاعة القرآن الكريم من القاهرة، مع المصحف والأذكار والأدعية ومواقيت الصلاة. صدقة جارية.">
+  <meta property="og:image" content="/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='20' width='52' height='36' rx='8' fill='%230b241e' stroke='%23d4af37' stroke-width='4'/%3E%3Cline x1='16' y1='20' x2='48' y2='8' stroke='%23d4af37' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='38' r='10' fill='%23153b31' stroke='%23d4af37' stroke-width='3'/%3E%3Crect x='40' y='30' width='12' height='6' rx='2' fill='%23d4af37'/%3E%3Ccircle cx='43' cy='44' r='2.5' fill='%23d4af37'/%3E%3Ccircle cx='50' cy='44' r='2.5' fill='%23d4af37'/%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;display=swap">
   <style>
 :root{--bg:#081c17;--card:#0f2c24;--card2:#153b31;--text:#f3f7f5;--muted:#a8c5bc;--gold:#d4af37;--gold2:#f0d377;--border:rgba(212,175,55,.25);--shadow:0 10px 25px rgba(0,0,0,.35)}
 body.light{--bg:#f4f7f5;--card:#fff;--card2:#e9f1ed;--text:#102a22;--muted:#4b6b61;--gold:#b58d1d;--gold2:#d4af37;--border:rgba(16,42,34,.15);--shadow:0 8px 20px rgba(0,0,0,.07)}
@@ -82,12 +89,6 @@ body.light{--text:#092119;--muted:#365d50}
 .fadl{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card2);border-inline-start:3px solid var(--gold);color:var(--text);font-size:.92rem;line-height:1.8}
 #toast{position:fixed;bottom:16px;inset-inline:16px;max-width:460px;margin:auto;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;z-index:200;color:var(--text);line-height:1.8}
 #toast.show{opacity:1;transform:none}
-</style>
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;display=swap" rel="stylesheet">
-  
-  
-  
- <style>
 /* Mohammad Sobhi | visual identity refresh: all existing functionality retained */
 :root{--bg:#091a16;--card:#112820;--card2:#18362b;--text:#f6f3e9;--muted:#bac9c1;--gold:#d7b96a;--gold2:#f0d898;--border:rgba(215,185,106,.18);--shadow:0 8px 30px rgba(0,0,0,.16)}
 body.light{--bg:#f5f2e9;--card:#fffefa;--card2:#edf0e8;--text:#19362b;--muted:#52675b;--gold:#967024;--gold2:#b28b39;--border:rgba(80,100,75,.18);--shadow:0 8px 24px rgba(32,50,38,.06)}
@@ -112,14 +113,10 @@ h2,h3{letter-spacing:0;line-height:1.6}
 input,select{font-size:1rem}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 @media(max-width:700px){.identity-hero{margin:14px 12px 0;padding:26px 22px}.identity-hero:before{font-size:130px;top:0}.identity-hero h1{font-size:2rem}nav.tabs{padding:12px;gap:6px}.tab{padding:9px 12px!important;font-size:.88rem!important}}
-</style>
- <style id="readable-clock-date">
 /* Larger, clearer Cairo date and live clock; no functional changes. */
 header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font-size:1.12rem!important;line-height:1.9!important;font-weight:800!important;padding:10px 18px!important;letter-spacing:0!important;color:var(--gold2)!important;max-width:100%;white-space:normal;text-align:center;font-variant-numeric:tabular-nums}
 @media(min-width:1100px){header .top-actions #hDate.badge-h{font-size:1.25rem!important}}
 @media(max-width:700px){header .top-actions{width:100%;justify-content:center}header .top-actions #hDate.badge-h{order:-1;flex-basis:100%;font-size:1.05rem!important;padding:9px 12px!important}header{justify-content:center}}
-</style>
-<style id="prayer-visual-refresh">
 /* Prayer timetable: calmer hierarchy, larger times, clear next prayer. */
 #prayerCard.prayer-card{background:linear-gradient(145deg,#173c31 0%,#102a24 70%);padding:clamp(20px,3.4vw,38px)!important;border:1px solid rgba(215,185,106,.45)!important;border-radius:24px!important;position:relative;overflow:hidden;margin:30px 0!important;color:#f7f5ec}
 #prayerCard:before{content:'۞';position:absolute;left:-8px;top:-72px;font:240px/1 serif;color:#d7b96a;opacity:.055;pointer-events:none}
@@ -137,8 +134,6 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
 #prayerCard .inp,#prayerCard select{background:#193b31;color:#fff;border-color:rgba(215,185,106,.28);min-height:44px}
 @media(min-width:960px){#prayerCard .prayer-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:540px){#prayerCard .prayer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#prayerCard .prayer-cell{padding:14px 6px}#prayerCard .prayer-cell strong,#prayerCard .prayer-cell span:last-child{font-size:1.08rem}}
-</style>
-<style id="daily-editorial-layout">
 /* Distinctive editorial blocks, readable Arabic and responsive spacing. */
 .daily{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:16px!important;margin:34px 0!important;align-items:stretch}
 .daily .dcard{grid-column:span 6;min-width:0;position:relative;overflow:hidden;padding:clamp(22px,3vw,34px)!important;border-radius:20px!important;border:1px solid var(--border)!important;box-shadow:none!important}
@@ -152,21 +147,47 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
 .daily .daily-dua #dDua{font-family:'Amiri',serif!important;font-size:clamp(1.75rem,2.7vw,2.2rem)!important;line-height:2.05!important;max-width:760px;margin:0 auto;color:var(--text)}
 .daily .dcard .small-note{font-family:'Cairo',sans-serif;font-size:.91rem!important;line-height:1.8;color:var(--muted);margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
 @media(max-width:800px){.daily .dcard,.daily .daily-verse,.daily .daily-hadith,.daily .daily-dua{grid-column:span 12}.daily{gap:12px!important}.daily .dcard{padding:22px!important}.daily .daily-hadith #dHadith{max-height:310px}}
+.daily-action{display:inline-block;margin-top:14px;font-family:Cairo,sans-serif!important;font-size:1rem!important;padding:10px 18px!important}.daily .dcard .daily-action{min-height:44px}.daily .daily-dua .daily-action{margin-inline:auto}
+#libCats .item{color:var(--text)}
+@media(max-width:650px){
+header{position:static;padding:8px 10px;gap:6px}
+.badge-h{font-size:.75rem}
+nav.tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:10px}
+nav.tabs .tab{flex:0 0 auto;font-size:1rem}
+}
+#libView a,#sec-library a{color:var(--gold2)}
+.brand-row{display:flex;align-items:center;gap:10px}
+#menuBtn{font-size:1.7rem;line-height:1;background:var(--card2);color:var(--gold2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer}
+dialog.panel{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px;width:min(92vw,440px);max-height:85vh}
+dialog.panel::backdrop{background:rgba(0,0,0,.6)}
+dialog.panel .btn{display:block;width:100%;text-align:start;margin:6px 0;text-decoration:none}
+#sideMenu{margin:0 0 0 auto;margin-inline:0 auto;height:100%;max-height:100%;border-radius:0;width:min(82vw,340px)}
+nav.tabs .tab:last-child{display:none}
+@media(max-width:700px){
+.identity-hero{margin:10px 12px 0!important;padding:14px 18px!important}
+.identity-hero h1{font-size:1.45rem!important}
+.identity-hero p,.identity-hero .hero-kicker,.identity-hero .hero-rule,.identity-hero:before{display:none}
+}
+/* Readability: Ruqaa stays on big headings only; everything clickable uses Cairo */
+.tab,.btn,.item,.pill,.cbtn,.badge-h,.brand{font-family:'Cairo',sans-serif!important}
+.modal .mbody:focus{outline:none}
+
 </style>
-<style>.daily-action{display:inline-block;margin-top:14px;font-family:Cairo,sans-serif!important;font-size:1rem!important;padding:10px 18px!important}.daily .dcard .daily-action{min-height:44px}.daily .daily-dua .daily-action{margin-inline:auto}</style></head>
- <body>
+  
+</head>
+<body>
   <header>
-   <div class="brand-row"><button type="button" id="menuBtn" aria-label="فهرس الموقع" aria-expanded="false">☰</button><button type="button" class="brand" onclick="location.reload()" aria-label="تحديث الصفحة" title="تحديث الصفحة">📻 إذاعة القرآن الكريم</button></div>
+   <div class="brand-row"><button type="button" id="menuBtn" aria-label="فهرس الموقع" aria-expanded="false">☰</button><button type="button" class="brand" onclick="goHome()" aria-label="الرجوع للإذاعة" title="الرجوع للإذاعة"><span aria-hidden="true">📻</span> إذاعة القرآن الكريم</button></div>
    <div class="top-actions">
-    <span class="badge-h" id="hDate">📅 التقويم الهجري</span> <button class="btn" id="thBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" title="تبديل المظهر">☀️</button> <button class="btn btn-gold" id="authBtn" onclick="openModal()">👤 ملفي</button>
+    <span class="badge-h" id="hDate">📅 التقويم الهجري</span> <button class="btn" id="thBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" title="تبديل المظهر">☀️</button> <button class="btn btn-gold" id="authBtn" onclick="openModal()" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">👤</span> ملفي</button>
    </div>
   </header>
 <section class="identity-hero" aria-label="مقدمة الموقع"><div class="hero-kicker">مساحة للسكينة والذكر</div><h1>القرآن أقرب إليك، في كل وقت.</h1><p>استمع لإذاعة القرآن الكريم من القاهرة، واقرأ وردك، وتابع أذكارك في مكان واحد، بهدوء وبساطة.</p><div class="hero-rule"></div><span class="hero-dedication">صدقة جارية على روح جدتي، رحمها الله وأسكنها فسيح جناته.</span></section>
-  <nav class="tabs">
-   <button class="tab active" onclick="goTab('radio',this)">الإذاعة</button> <button class="tab" onclick="goTab('azkar',this)">الأذكار</button> <button class="tab" onclick="goTab('quran',this)">المصحف والتفسير</button> <button class="tab" onclick="goTab('hadith',this)">مكتبة الحديث</button> <button class="tab" onclick="goTab('library',this)">المكتبة الإسلامية</button> <button class="tab" onclick="goTab('dreams',this)">تفسير الأحلام</button> <button class="tab" onclick="goTab('duas',this)">الأدعية</button> <button class="tab" onclick="goTab('index',this)">فهرس الموقع</button>
+  <nav class="tabs" role="tablist" aria-label="أقسام الموقع">
+   <button class="tab active" role="tab" data-tab="radio" aria-controls="sec-radio" aria-selected="true" onclick="goTab('radio',this)">الإذاعة</button> <button class="tab" role="tab" data-tab="azkar" aria-controls="sec-azkar" aria-selected="false" onclick="goTab('azkar',this)">الأذكار</button> <button class="tab" role="tab" data-tab="quran" aria-controls="sec-quran" aria-selected="false" onclick="goTab('quran',this)">المصحف والتفسير</button> <button class="tab" role="tab" data-tab="hadith" aria-controls="sec-hadith" aria-selected="false" onclick="goTab('hadith',this)">مكتبة الحديث</button> <button class="tab" role="tab" data-tab="library" aria-controls="sec-library" aria-selected="false" onclick="goTab('library',this)">المكتبة الإسلامية</button> <button class="tab" role="tab" data-tab="dreams" aria-controls="sec-dreams" aria-selected="false" onclick="goTab('dreams',this)">تفسير الأحلام</button> <button class="tab" role="tab" data-tab="duas" aria-controls="sec-duas" aria-selected="false" onclick="goTab('duas',this)">الأدعية</button> <button class="tab" role="tab" data-tab="index" aria-controls="sec-index" aria-selected="false" onclick="goTab('index',this)">فهرس الموقع</button>
   </nav>
   <div class="container">
-   <div id="sec-radio" class="sec active">
+   <div id="sec-radio" class="sec active" role="tabpanel">
     <div class="card" style="text-align:center;padding:28px 18px">
      <svg style="width:68px;height:68px;margin:0 auto 10px" viewBox="0 0 64 64">
       <rect x="6" y="20" width="52" height="36" rx="8" fill="#153b31" stroke="#d4af37" stroke-width="3" /> <line x1="16" y1="20" x2="48" y2="8" stroke="#d4af37" stroke-width="3" stroke-linecap="round" /> <circle cx="24" cy="38" r="10" fill="#081c17" stroke="#d4af37" stroke-width="2.5" /> <rect x="40" y="30" width="12" height="6" rx="2" fill="#d4af37" />
@@ -174,27 +195,27 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
      <h2 style="color:var(--gold)">البث المباشر لإذاعة القرآن الكريم من القاهرة</h2>
      <div id="rStat" style="display:inline-block;background:var(--card2);padding:6px 16px;border-radius:20px;margin:12px 0 16px;font-weight:700;color:var(--gold);border:1px solid var(--border)">جاهز للتشغيل</div>
      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
-      <button class="btn btn-gold" id="pBtn" onclick="toggleRadio()">▶ تشغيل البث</button> <button class="btn" onclick="nextSrv()">🔄 تبديل السيرفر</button>
+      <button class="btn btn-gold" id="pBtn" onclick="toggleRadio()"><span aria-hidden="true">▶</span> تشغيل البث</button> <button class="btn" onclick="nextSrv()"><span aria-hidden="true">🔄</span> تبديل السيرفر</button>
      </div>
      <div style="margin-top:14px;display:flex;justify-content:center;align-items:center;gap:8px">
-      <span>🔊</span><input type="range" min="0" max="1" step="0.05" value="0.9" style="accent-color:var(--gold);width:180px" oninput="audio.volume=this.value">
+      <span aria-hidden="true">🔊</span><input type="range" aria-label="مستوى الصوت" min="0" max="1" step="0.05" value="0.9" style="accent-color:var(--gold);width:180px" oninput="audio.volume=this.value">
      </div>
     </div>
    </div>
-   <div id="sec-azkar" class="sec">
+   <div id="sec-azkar" class="sec" role="tabpanel">
     <div class="card">
      <h3 style="color:var(--gold);margin-bottom:12px">📿 الأذكار والأدعية بالترتيب</h3>
-     <div class="card" style="margin:12px 0;background:var(--card2)"><strong>📿 متابعة الأذكار</strong><p id="azProgressInfo" class="small-note">ابدأ قراءة الأذكار لحفظ موضعك تلقائيًا.</p><button type="button" class="btn btn-gold" onclick="resumeAzkar()">▶ أكمل من آخر ذكر</button> <button type="button" class="btn" onclick="resetAzProgress()">↺ بدء الأذكار من جديد</button></div><div class="card" style="background:var(--card2);margin:12px 0"><label for="azProgressCategory">📊 تقدم الأذكار</label><select id="azProgressCategory" class="inp" onchange="updateAzVisual()"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="wakeup">أذكار الاستيقاظ</option><option value="sleep">أذكار النوم</option></select><progress id="azVisualBar" max="100" value="0" style="width:100%;height:20px;accent-color:var(--gold)"></progress><p id="azVisualLabel" aria-live="polite">0%</p></div><div class="grid" id="azCats"></div>
+     <div class="card" style="margin:12px 0;background:var(--card2)"><strong>📿 متابعة الأذكار</strong><p id="azProgressInfo" class="small-note">ابدأ قراءة الأذكار لحفظ موضعك تلقائيًا.</p><button type="button" class="btn btn-gold" onclick="resumeAzkar()"><span aria-hidden="true">▶</span> أكمل من آخر ذكر</button> <button type="button" class="btn" onclick="resetAzProgress()"><span aria-hidden="true">↺</span> بدء الأذكار من جديد</button></div><div class="card" style="background:var(--card2);margin:12px 0"><label for="azProgressCategory">📊 تقدم الأذكار</label><select id="azProgressCategory" class="inp" onchange="updateAzVisual()"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="wakeup">أذكار الاستيقاظ</option><option value="sleep">أذكار النوم</option></select><progress id="azVisualBar" max="100" value="0" style="width:100%;height:20px;accent-color:var(--gold)"></progress><p id="azVisualLabel" aria-live="polite">0%</p></div><div class="grid" id="azCats"></div>
     </div>
     <div class="card" id="azView" style="display:none">
      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <h3 id="azTitle" style="color:var(--gold)"></h3>
-      <button class="btn" onclick="document.getElementById('azView').style.display='none'">✖ إغلاق</button>
+      <button class="btn" onclick="document.getElementById('azView').style.display='none'"><span aria-hidden="true">✖</span> إغلاق</button>
      </div>
      <div id="azList"></div>
     </div>
    </div>
-   <div id="sec-quran" class="sec">
+   <div id="sec-quran" class="sec" role="tabpanel">
     <div class="card" id="wirdCard">
      <h3 style="color:var(--gold);margin-bottom:8px">🌿 ورد القرآن اليومي</h3>
      <div class="mushaf-toolbar">
@@ -205,9 +226,9 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
      <progress id="wirdBar" max="604" style="width:100%;accent-color:var(--gold)"></progress>
      <p class="small-note" id="wirdStats" style="text-align:center"></p>
      <div class="mushaf-toolbar">
-      <button class="btn" type="button" onclick="wirdOpen()">📖 افتح الورد</button>
-      <button class="btn btn-gold" type="button" onclick="wirdDone()">✅ خلصت الورد</button>
-      <button class="btn" type="button" id="wirdUndoBtn" onclick="wirdUndo()">↩ تراجع</button>
+      <button class="btn" type="button" onclick="wirdOpen()"><span aria-hidden="true">📖</span> افتح الورد</button>
+      <button class="btn btn-gold" type="button" onclick="wirdDone()"><span aria-hidden="true">✅</span> خلصت الورد</button>
+      <button class="btn" type="button" id="wirdUndoBtn" onclick="wirdUndo()"><span aria-hidden="true">↩</span> تراجع</button>
      </div>
     </div>
     <div class="card">
@@ -215,13 +236,13 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
      <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">اختر السورة واضغط على أي آية لعرض التفسير الميسر فوراً</p>
      <select id="suraSel" onchange="loadSura(this.value)"><option value="">-- اختر السورة --</option></select>
      <div class="mushaf-toolbar">
-      <button class="btn" type="button" onclick="changeMushafPage(-1)">❮ الصفحة السابقة</button><label>صفحة <input class="inp" id="mushafPageNum" type="number" min="1" max="604" value="1" onchange="loadMushafPage(Number(this.value))"></label><button class="btn" type="button" onclick="changeMushafPage(1)">الصفحة التالية ❯</button>
+      <button class="btn" type="button" onclick="changeMushafPage(-1)"><span aria-hidden="true">❮</span> الصفحة السابقة</button><label>صفحة <input class="inp" id="mushafPageNum" type="number" min="1" max="604" value="1" onchange="loadMushafPage(Number(this.value))"></label><button class="btn" type="button" onclick="changeMushafPage(1)">الصفحة التالية ❯</button>
      </div>
      <div id="mushafStatus" class="small-note" style="text-align:center">اختر السورة لعرض صفحات المصحف</div>
      <div id="ayahBox" class="mushaf-page"></div>
     </div>
    </div>
-   <div id="sec-hadith" class="sec">
+   <div id="sec-hadith" class="sec" role="tabpanel">
     <div class="card">
      <h3 style="color:var(--gold);margin-bottom:12px">📚 كتب الحديث النبوي الشريف (أحاديث الكتاب)</h3>
      <div class="grid" id="hBooks"></div>
@@ -230,13 +251,13 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
       <h3 id="hTitle" style="color:var(--gold)"></h3>
       <div>
-       <button class="btn" onclick="prevHPage()">◀ السابق</button> <span id="hPageLbl" style="margin:0 8px;font-weight:700"></span> <button class="btn" onclick="nextHPage()">التالي ▶</button> <button class="btn" onclick="document.getElementById('hView').style.display='none'">✖</button>
+       <button class="btn" onclick="prevHPage()"><span aria-hidden="true">◀</span> السابق</button> <span id="hPageLbl" style="margin:0 8px;font-weight:700"></span> <button class="btn" onclick="nextHPage()">التالي ▶</button> <button class="btn" onclick="document.getElementById('hView').style.display='none'">✖</button>
       </div>
      </div>
      <div id="hList"></div>
     </div>
    </div>
-   <div id="sec-library" class="sec">
+   <div id="sec-library" class="sec" role="tabpanel">
     <div class="card">
      <h2 style="color:var(--gold)">📚 المكتبة الإسلامية</h2>
      <p class="small-note">سير الأنبياء والصحابة والسلف الصالح وفهرس كتب للقراءة. هذه مداخل تعريفية وليست نصوص الكتب الكاملة.</p>
@@ -248,19 +269,19 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
      <div id="libList"></div>
     </div>
    </div>
-   <div id="sec-dreams" class="sec">
+   <div id="sec-dreams" class="sec" role="tabpanel">
     <div class="card">
      <h3 style="color:var(--gold);margin-bottom:8px">🌙 موسوعة تفسير الأحلام</h3>
      <input type="text" class="inp" placeholder="ابحث عن رمز الحلم (القرآن، الكعبة، المطر، البحر، الذهب، الطيران، الزواج، العسل...)" oninput="filterDreams(this.value)">
      <div style="margin:12px 0">
-      <button class="btn btn-gold" onclick="goTab('library',document.querySelectorAll('.tab')[4]);showLibrary('كتب تفسير الأحلام')">📚 كتب تفسير الأحلام</button>
+      <button class="btn btn-gold" onclick="goTab('library',document.querySelectorAll('.tab')[4]);showLibrary('كتب تفسير الأحلام')"><span aria-hidden="true">📚</span> كتب تفسير الأحلام</button>
      </div>
      <p class="small-note">⚠️ تفسير الأحلام اجتهاد ظني وليس حكمًا مؤكدًا، ونسبة التفسيرات لابن سيرين غير مقطوع بها.</p>
      <p id="dCount" class="small-note" style="margin-bottom:8px"></p>
      <div class="grid" id="dGrid"></div>
     </div>
    </div>
-   <div id="sec-duas" class="sec">
+   <div id="sec-duas" class="sec" role="tabpanel">
     <div class="card">
      <h3 style="color:var(--gold);margin-bottom:8px">🤲 الأدعية</h3>
      <p class="small-note" style="margin-bottom:10px">اختر القسم، أو اكتب كلمة للبحث في كل الأدعية. الآيات القرآنية تُجلب من المصدر نفسه.</p>
@@ -270,12 +291,12 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
     <div class="card" id="duaView" style="display:none">
      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap">
       <h3 id="duaTitle" style="color:var(--gold)"></h3>
-      <button class="btn" onclick="document.getElementById('duaView').style.display='none'">✖ إغلاق</button>
+      <button class="btn" onclick="document.getElementById('duaView').style.display='none'"><span aria-hidden="true">✖</span> إغلاق</button>
      </div>
      <div id="duaList"></div>
     </div>
    </div>
-   <div id="sec-index" class="sec">
+   <div id="sec-index" class="sec" role="tabpanel">
     <div class="card">
      <h3 style="color:var(--gold);margin-bottom:12px">📑 فهرس الموقع الشامل</h3>
      <div class="grid" id="idxGrid"></div>
@@ -311,9 +332,9 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
    </div>
    <p class="qf" style="color:var(--gold);font-size:1.25rem;margin-bottom:8px">اللهم صل وسلم وبارك على نبينا محمد وعلى آله وصحبه أجمعين</p>
   </footer>
-  <div class="modal" id="authModal">
-   <div class="mbody">
-    <h3 style="color:var(--gold);text-align:center;margin-bottom:12px">ملفك الشخصي</h3>
+  <div class="modal" id="authModal" onclick="if(event.target===this)closeModal()">
+   <div class="mbody" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <h3 id="authTitle" style="color:var(--gold);text-align:center;margin-bottom:12px">ملفك الشخصي</h3>
     <p class="small-note">من غير دخول بجوجل، البيانات بتتحفظ في متصفحك بس. مع جوجل بتتحفظ على حسابك وتظهر على أي جهاز.</p>
     <img id="avatarPreview" class="avatar" alt="الصورة الشخصية" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23153b31'/%3E%3Ccircle cx='50' cy='36' r='19' fill='%23d4af37'/%3E%3Cellipse cx='50' cy='92' rx='36' ry='32' fill='%23d4af37'/%3E%3C/svg%3E">
     <div class="fg">
@@ -322,13 +343,10 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
      <button type="button" class="btn" onclick="clearPhoto()">حذف الصورة</button>
     </div>
     <div class="fg">
-     <label>الاسم الكامل</label><input type="text" id="uName" placeholder="اكتب اسمك">
+     <label for="uName">الاسم الكامل</label><input type="text" id="uName" autocomplete="name" placeholder="اكتب اسمك">
     </div>
     <div class="fg">
-     <label>تاريخ الميلاد</label><input type="date" id="uDob">
-    </div>
-    <div class="fg">
-     <label>البريد الإلكتروني</label><input type="email" id="uEmail" placeholder="example@email.com">
+     <label for="uEmail">البريد الإلكتروني</label><input type="email" id="uEmail" autocomplete="email" placeholder="example@email.com">
     </div>
     
     <div style="display:flex;gap:8px;margin-top:12px">
@@ -342,7 +360,21 @@ header .top-actions #hDate.badge-h{font-family:'Cairo',sans-serif!important;font
     </button> <button class="btn" id="outBtn" style="width:100%;margin-top:10px;display:none;color:#ff7b7b" onclick="logoutAll()">تسجيل الخروج ومسح البيانات من الجهاز</button>
    </div>
   </div>
-  <script>
+  
+ 
+
+
+
+
+<dialog class="panel" id="sideMenu" aria-label="فهرس الموقع"><button class="btn btn-gold" type="button" onclick="this.closest('dialog').close()"><span aria-hidden="true">✕</span> إغلاق</button><div id="menuList"></div></dialog>
+<dialog class="panel" id="privacy" aria-label="الخصوصية"><h3 style="color:var(--gold)">الخصوصية</h3>
+<p><b>بنحفظ إيه؟</b> لو دخلت بجوجل: اسمك وبريدك، وصورتك لو ضفتها، وتقدمك في ورد القرآن. بتتحفظ على Firebase (خدمة من جوجل) وعلى جهازك. من غير دخول بتتحفظ على جهازك بس.</p>
+<p><b>ليه؟</b> عشان تلاقي ملفك ووردك على أي جهاز.</p>
+<p><b>خدمات خارجية:</b> البث والمصحف والأحاديث والمواقيت بتيجي من مواقع تانية، وممكن تسجّل بيانات تقنية زي عنوان IP.</p>
+<p><b>مسح بياناتك:</b> تسجيل الخروج بيمسح من الجهاز بس. للمسح النهائي ابعتلنا على واتساب 01062906883 ومعاك بريدك.</p>
+<button class="btn btn-gold" type="button" onclick="this.closest('dialog').close()">إغلاق</button></dialog>
+<script>
+
 const firebaseConfig = {
   apiKey: "AIzaSyDaZRhRtXA4iCZsDwcr3Yas9QFYl0HXmcw",
   authDomain: "quran-radio-sobhi.firebaseapp.com",
@@ -351,16 +383,24 @@ const firebaseConfig = {
   messagingSenderId: "310952161273",
   appId: "1:310952161273:web:8a66eb01380487b4619728"
 };
-let fbAuth = null, gProvider = null;
-try {
-  firebase.initializeApp(firebaseConfig);
-  fbAuth = firebase.auth();
-  gProvider = new firebase.auth.GoogleAuthProvider();
-  fbAuth.onAuthStateChanged(async u => {
-    if(u){ await verifyExistingAccount(u); }
-    else { const saved=readSavedProfile();if(saved && saved.uid){localStorage.removeItem('qUser');renderUser();} }
-  });
-} catch(e) {}
+let fbAuth = null, gProvider = null, fbLoading = null;
+const FB_BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.async=false;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+// Firebase (~300KB) is only downloaded when the visitor actually needs an account.
+function loadFirebase(){
+  if(fbLoading)return fbLoading;
+  fbLoading=Promise.all(['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'].map(f=>loadScript(FB_BASE+f))).then(()=>{
+    firebase.initializeApp(firebaseConfig);
+    fbAuth = firebase.auth();
+    gProvider = new firebase.auth.GoogleAuthProvider();
+    fbAuth.onAuthStateChanged(async u => {
+      if(u){ await verifyExistingAccount(u); }
+      else { const saved=readSavedProfile();if(saved && saved.uid){localStorage.removeItem('qUser');renderUser();} }
+    });
+    return fbAuth;
+  }).catch(e=>{fbLoading=null;console.error('Firebase',e);throw e;});
+  return fbLoading;
+}
 
 // Check Firebase Auth before showing a previously authenticated profile.
 function readSavedProfile(){try{return JSON.parse(localStorage.getItem('qUser')||'null')}catch(e){return null}}
@@ -383,15 +423,14 @@ async function verifyExistingAccount(user){
     }else console.warn('تعذر التحقق من الحساب مؤقتًا؛ لم يتم حذف البيانات.',e);
   }finally{checkingAccount=false;}
 }
-// Verify when returning to the tab and periodically while it remains open.
+// Verify only when the visitor returns to the tab.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden && fbAuth?.currentUser)verifyExistingAccount(fbAuth.currentUser)});
-setInterval(()=>{if(!document.hidden && fbAuth?.currentUser)verifyExistingAccount(fbAuth.currentUser)},60000);
 function userDoc(uid) { return firebase.firestore().collection('users').doc(uid); }
 function cloudWarn(e) { console.error('Firestore', e); alert('البيانات اتحفظت على الجهاز ده بس، ومقدرناش نزامنها مع حسابك.'); }
 async function syncUser(u) {
   let local = JSON.parse(localStorage.getItem('qUser') || '{}');
   if (local.uid && local.uid !== u.uid) local = {};
-  let data = { name: local.name || u.displayName || '', email: u.email || '', dob: local.dob || '', photo: local.photo || u.photoURL || '' };
+  let data = { name: local.name || u.displayName || '', email: u.email || '', photo: local.photo || u.photoURL || '' };
   try {
     const snap = await userDoc(u.uid).get();
     const cloud = snap.exists ? snap.data() : {};
@@ -406,11 +445,12 @@ async function syncUser(u) {
   renderUser();
 }
 
-function googleSignIn() {
-  if (!fbAuth) return;
-  fbAuth.signInWithPopup(gProvider).then(() => closeModal()).catch(err => {
-    if (err.code === 'auth/popup-blocked') fbAuth.signInWithRedirect(gProvider);
-    else alert('تعذر الدخول بجوجل: ' + err.message);
+async function googleSignIn() {
+  let auth;
+  try { auth = await loadFirebase(); } catch (e) { alert('تعذر تحميل خدمة الدخول، اتأكد من الإنترنت وحاول تاني.'); return; }
+  auth.signInWithPopup(gProvider).then(() => closeModal()).catch(err => {
+    if (err.code === 'auth/popup-blocked') { try { sessionStorage.setItem('fbRedirect', '1'); } catch (e) {} auth.signInWithRedirect(gProvider); }
+    else if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') alert('تعذر الدخول بجوجل: ' + err.message);
   });
 }
 const avatarDefault=document.getElementById('avatarPreview').src;
@@ -420,9 +460,8 @@ function clearPhoto(){pendingPhoto='';document.getElementById('avatarPreview').s
 function saveLocalAcc() {
   const email = document.getElementById('uEmail').value.trim();
     const name = document.getElementById('uName').value.trim();
-  const dob = document.getElementById('uDob').value;
   if (!name && !email) { alert('اكتب اسمك أو بريدك'); return; }
-  const old=JSON.parse(localStorage.getItem('qUser')||'{}');try{localStorage.setItem('qUser',JSON.stringify({name,dob,email,photo:pendingPhoto===null?(old.photo||''):pendingPhoto,uid:old.uid}));}catch(e){alert('الصورة كبيرة على مساحة التخزين، اختار صورة أصغر');return;}pendingPhoto=null;
+  const old=JSON.parse(localStorage.getItem('qUser')||'{}');try{localStorage.setItem('qUser',JSON.stringify({name,email,photo:pendingPhoto===null?(old.photo||''):pendingPhoto,uid:old.uid}));}catch(e){alert('الصورة كبيرة على مساحة التخزين، اختار صورة أصغر');return;}pendingPhoto=null;
   const user = fbAuth && fbAuth.currentUser;
   if (user) {
     const { uid, ...data } = JSON.parse(localStorage.getItem('qUser'));
@@ -442,7 +481,6 @@ function renderUser() {
   if (u && (u.name || u.email)) {
     btn.textContent = '👤 ' + (u.name || u.email.split('@')[0]);if(u.photo){const img=document.createElement('img');img.src=u.photo;img.className='avatar-mini';img.alt='';btn.prepend(img);}document.getElementById('avatarPreview').src=u.photo||avatarDefault;
     document.getElementById('uName').value = u.name || '';
-    document.getElementById('uDob').value = u.dob || '';
     document.getElementById('uEmail').value = u.email || '';
     document.getElementById('outBtn').style.display = 'block';
   } else {
@@ -450,11 +488,45 @@ function renderUser() {
     document.getElementById('outBtn').style.display = 'none';
   }
 }
-function openModal(){ document.getElementById('authModal').classList.add('open'); }
-function closeModal(){ document.getElementById('authModal').classList.remove('open'); }
+let modalReturnFocus = null;
+function openModal(){
+  const m = document.getElementById('authModal');
+  modalReturnFocus = document.activeElement;
+  m.classList.add('open');
+  document.getElementById('authBtn').setAttribute('aria-expanded','true');
+  loadFirebase().catch(()=>{});
+  setTimeout(()=>{ const f = m.querySelector('input,button'); if (f) f.focus(); }, 0);
+}
+function closeModal(){
+  const m = document.getElementById('authModal');
+  if (!m.classList.contains('open')) return;
+  m.classList.remove('open');
+  document.getElementById('authBtn').setAttribute('aria-expanded','false');
+  if (modalReturnFocus && modalReturnFocus.focus) modalReturnFocus.focus();
+}
+document.addEventListener('keydown', e => {
+  const m = document.getElementById('authModal');
+  if (!m.classList.contains('open')) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+  if (e.key !== 'Tab') return;
+  const items = [...m.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 renderUser();
+(function(){
+  const saved = readSavedProfile();
+  let redirected = false;
+  try { redirected = sessionStorage.getItem('fbRedirect') === '1'; sessionStorage.removeItem('fbRedirect'); } catch (e) {}
+  if ((saved && saved.uid) || redirected) {
+    const go = () => loadFirebase().catch(()=>{});
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500);
+  }
+})();
 
-function updateHDate(){try{const now=new Date(),tz='Africa/Cairo';const h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(now);const g=new Intl.DateTimeFormat('ar-EG-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(now);const t=new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:tz}).format(now);document.getElementById('hDate').textContent='📅 '+new Intl.DateTimeFormat('ar-EG',{weekday:'long',timeZone:tz}).format(now)+'  •  '+h+'  •  '+g+' م  •  🕐 '+t;}catch(e){}}
+function updateHDate(){try{const now=new Date(),tz='Africa/Cairo',small=matchMedia('(max-width:700px)').matches;const h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(now);const t=new Intl.DateTimeFormat('ar-EG',small?{hour:'2-digit',minute:'2-digit',timeZone:tz}:{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:tz}).format(now);let s;if(small){s='📅 '+h+'  •  🕐 '+t;}else{const g=new Intl.DateTimeFormat('ar-EG-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(now);s='📅 '+new Intl.DateTimeFormat('ar-EG',{weekday:'long',timeZone:tz}).format(now)+'  •  '+h+'  •  '+g+' م  •  🕐 '+t;}const el=document.getElementById('hDate');if(el.textContent!==s)el.textContent=s;}catch(e){}}
 updateHDate();setInterval(updateHDate,1000);
 function toggleTheme(){
   document.body.classList.toggle('light');
@@ -465,12 +537,17 @@ function toggleTheme(){
 if(localStorage.getItem('th')==='light'){ document.body.classList.add('light'); document.getElementById('thBtn').textContent='🌙'; }
 
 function goHome(){goTab('radio', document.querySelector('.tab'));window.scrollTo({top:0,behavior:'smooth'});}
-function goTab(id, el){
+function goTab(id, el, push = true){
+  const sec = document.getElementById('sec-'+id);
+  if (!sec) return;
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('sec-'+id).classList.add('active');
-  if(el) el.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});
+  sec.classList.add('active');
+  el = el || document.querySelector('.tab[data-tab="'+id+'"]');
+  if (el) { el.classList.add('active'); el.setAttribute('aria-selected','true'); }
+  if (push && location.hash !== '#'+id) history.pushState(null, '', id === 'radio' ? location.pathname + location.search : '#'+id);
 }
+window.addEventListener('popstate', () => goTab(location.hash.slice(1) || 'radio', null, false));
 
 const srvs=["https://n0e.radiojar.com/8s5u5tpdtwzuv","https://stream.radiojar.com/8s5u5tpdtwzuv","https://qurango.net/radio/tarateel"];
 let si=0, playing=false; const audio=new Audio(srvs[0]);
@@ -485,6 +562,16 @@ function nextSrv(){
   si=(si+1)%srvs.length; audio.src=srvs[si];
   audio.play().then(()=>{playing=true;document.getElementById('rStat').textContent='🟢 متصل (سيرفر '+(si+1)+')';document.getElementById('pBtn').textContent='⏸ إيقاف البث';}).catch(()=>{document.getElementById('rStat').textContent='🔴 اضغط تبديل السيرفر';});
 }
+
+function setMediaSession(){
+  if (!('mediaSession' in navigator)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({ title: 'إذاعة القرآن الكريم من القاهرة', artist: 'بث مباشر', artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+  navigator.mediaSession.setActionHandler('play', () => { if (!playing) toggleRadio(); });
+  navigator.mediaSession.setActionHandler('pause', () => { if (playing) toggleRadio(); });
+  try { navigator.mediaSession.setActionHandler('nexttrack', nextSrv); } catch (e) {}
+}
+audio.addEventListener('playing', () => { setMediaSession(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
+audio.addEventListener('pause', () => { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
 
 const localAzkar = {
   morning: { t: "أذكار الصباح", items: [
@@ -929,18 +1016,9 @@ async function dailyOpenHadith(){
 function dailyOpenDuas(){goTab('duas',document.querySelectorAll('.tab')[6]);document.getElementById('sec-duas').scrollIntoView({behavior:'smooth'});}
 
 updateDailyContent();setInterval(updateDailyContent,30000);
-</script>
- <style>
-#libCats .item{color:var(--text)}
-@media(max-width:650px){
-header{position:static;padding:8px 10px;gap:6px}
-.badge-h{font-size:.75rem}
-nav.tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:10px}
-nav.tabs .tab{flex:0 0 auto;font-size:1rem}
-}
-</style>
-<style>#libView a,#sec-library a{color:var(--gold2)}</style>
-<script>
+
+;
+
 const wirdDef={n:4,next:1,khatma:0,days:0,last:'',prev:null,at:0};
 function wirdGet(){try{return Object.assign({},wirdDef,JSON.parse(localStorage.getItem('wird')||'{}'));}catch(e){return {...wirdDef};}}
 function wirdSave(w){
@@ -972,8 +1050,9 @@ function wirdUndo(){const w=wirdGet();if(!w.prev)return;Object.assign(w,w.prev);
 function wirdOpen(){loadMushafPage(wirdGet().next);document.getElementById('mushafStatus').scrollIntoView({behavior:'smooth'});}
 function wirdFromCloud(w){if(w&&w.at>wirdGet().at){localStorage.setItem('wird',JSON.stringify(w));wirdShow();}}
 wirdShow();
-</script>
-<script>
+
+;
+
 /* آيات الأدعية: طلب واحد في كل مرة، إعادة محاولة، مصدر احتياطي، وحفظ على الجهاز */
 (function(){
   const primary=window.loadVerse; let chain=Promise.resolve();
@@ -1000,29 +1079,9 @@ wirdShow();
     }).catch(e=>console.error(e));
   };
 })();
-</script>
-<style>
-.brand-row{display:flex;align-items:center;gap:10px}
-#menuBtn{font-size:1.7rem;line-height:1;background:var(--card2);color:var(--gold2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer}
-dialog.panel{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px;width:min(92vw,440px);max-height:85vh}
-dialog.panel::backdrop{background:rgba(0,0,0,.6)}
-dialog.panel .btn{display:block;width:100%;text-align:start;margin:6px 0;text-decoration:none}
-#sideMenu{margin:0 0 0 auto;margin-inline:0 auto;height:100%;max-height:100%;border-radius:0;width:min(82vw,340px)}
-nav.tabs .tab:last-child{display:none}
-@media(max-width:700px){
-.identity-hero{margin:10px 12px 0!important;padding:14px 18px!important}
-.identity-hero h1{font-size:1.45rem!important}
-.identity-hero p,.identity-hero .hero-kicker,.identity-hero .hero-rule,.identity-hero:before{display:none}
-}
-</style>
-<dialog class="panel" id="sideMenu" aria-label="فهرس الموقع"><button class="btn btn-gold" type="button" onclick="this.closest('dialog').close()">✕ إغلاق</button><div id="menuList"></div></dialog>
-<dialog class="panel" id="privacy" aria-label="الخصوصية"><h3 style="color:var(--gold)">الخصوصية</h3>
-<p><b>بنحفظ إيه؟</b> لو دخلت بجوجل: اسمك وبريدك، وتاريخ ميلادك وصورتك لو ضفتهم، وتقدمك في ورد القرآن. بتتحفظ على Firebase (خدمة من جوجل) وعلى جهازك. من غير دخول بتتحفظ على جهازك بس.</p>
-<p><b>ليه؟</b> عشان تلاقي ملفك ووردك على أي جهاز.</p>
-<p><b>خدمات خارجية:</b> البث والمصحف والأحاديث والمواقيت بتيجي من مواقع تانية، وممكن تسجّل بيانات تقنية زي عنوان IP.</p>
-<p><b>مسح بياناتك:</b> تسجيل الخروج بيمسح من الجهاز بس. للمسح النهائي ابعتلنا على واتساب 01062906883 ومعاك بريدك.</p>
-<button class="btn btn-gold" type="button" onclick="this.closest('dialog').close()">إغلاق</button></dialog>
-<script>
+
+;
+
 (function(){
   const menu=document.getElementById('sideMenu'),btn=document.getElementById('menuBtn'),list=document.getElementById('menuList');
   function add(label,fn){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.onclick=()=>{menu.close();fn();};list.appendChild(b);}
@@ -1034,6 +1093,13 @@ nav.tabs .tab:last-child{display:none}
   menu.addEventListener('close',()=>btn.setAttribute('aria-expanded','false'));
   menu.addEventListener('click',e=>{if(e.target===menu)menu.close();});
 })();
+
+;
+if (location.hash) goTab(location.hash.slice(1), null, false);
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW', e)));
+}
+
 </script>
 </body>
 </html>
