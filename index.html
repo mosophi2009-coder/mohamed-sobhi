@@ -174,12 +174,17 @@ nav.tabs .tab:last-child{display:none}
 
 </style>
   
+<script>
+function normAr(t){return String(t).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();}
+function bigPhoto(p){return p?p.replace(/=s96-c$/,'=s512-c'):avatarDefault;}
+function setTopPhoto(btn,photo){const img=document.createElement('img');img.className='avatar-top';img.alt='';img.src=photo?bigPhoto(photo):avatarDefault;btn.replaceChildren(img);}
+</script>
 </head>
 <body>
   <header>
    <div class="brand-row"><button type="button" id="menuBtn" aria-label="فهرس الموقع" aria-expanded="false">☰</button><button type="button" class="brand" onclick="goHome()" aria-label="الرجوع للإذاعة" title="الرجوع للإذاعة"><span aria-hidden="true">📻</span> إذاعة القرآن الكريم</button></div>
    <div class="top-actions">
-    <span class="badge-h" id="hDate">📅 التقويم الهجري</span> <button class="btn" id="thBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" title="تبديل المظهر">☀️</button> <button class="btn btn-gold" id="authBtn" onclick="openModal()" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">👤</span> ملفي</button>
+    <span class="badge-h" id="hDate">📅 التقويم الهجري</span> <button class="btn" id="thBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" title="تبديل المظهر">☀️</button> <button class="avatar-btn" aria-label="ملفي الشخصي" id="authBtn" onclick="openModal()" aria-haspopup="dialog" aria-expanded="false"><img class="avatar-top" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23153b31'/%3E%3Ccircle cx='50' cy='36' r='19' fill='%23d4af37'/%3E%3Cellipse cx='50' cy='92' rx='36' ry='32' fill='%23d4af37'/%3E%3C/svg%3E"></button>
    </div>
   </header>
 <section class="identity-hero" aria-label="مقدمة الموقع"><div class="hero-kicker">مساحة للسكينة والذكر</div><h1>القرآن أقرب إليك، في كل وقت.</h1><p>استمع لإذاعة القرآن الكريم من القاهرة، واقرأ وردك، وتابع أذكارك في مكان واحد، بهدوء وبساطة.</p><div class="hero-rule"></div><span class="hero-dedication">صدقة جارية على روح جدتي، رحمها الله وأسكنها فسيح جناته.</span></section>
@@ -205,7 +210,7 @@ nav.tabs .tab:last-child{display:none}
    <div id="sec-azkar" class="sec" role="tabpanel">
     <div class="card">
      <h3 style="color:var(--gold);margin-bottom:12px">📿 الأذكار والأدعية بالترتيب</h3>
-     <div class="card" style="margin:12px 0;background:var(--card2)"><strong>📿 متابعة الأذكار</strong><p id="azProgressInfo" class="small-note">ابدأ قراءة الأذكار لحفظ موضعك تلقائيًا.</p><button type="button" class="btn btn-gold" onclick="resumeAzkar()"><span aria-hidden="true">▶</span> أكمل من آخر ذكر</button> <button type="button" class="btn" onclick="resetAzProgress()"><span aria-hidden="true">↺</span> بدء الأذكار من جديد</button></div><div class="card" style="background:var(--card2);margin:12px 0"><label for="azProgressCategory">📊 تقدم الأذكار</label><select id="azProgressCategory" class="inp" onchange="updateAzVisual()"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="wakeup">أذكار الاستيقاظ</option><option value="sleep">أذكار النوم</option></select><progress id="azVisualBar" max="100" value="0" style="width:100%;height:20px;accent-color:var(--gold)"></progress><p id="azVisualLabel" aria-live="polite">0%</p></div><div class="grid" id="azCats"></div>
+     <div class="grid" id="azCats"></div>
     </div>
     <div class="card" id="azView" style="display:none">
      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
@@ -216,24 +221,11 @@ nav.tabs .tab:last-child{display:none}
     </div>
    </div>
    <div id="sec-quran" class="sec" role="tabpanel">
-    <div class="card" id="wirdCard">
-     <h3 style="color:var(--gold);margin-bottom:8px">🌿 ورد القرآن اليومي</h3>
-     <div class="mushaf-toolbar">
-      <label>صفحات كل يوم <input class="inp" id="wirdN" type="number" min="1" max="604" onchange="wirdSet()"></label>
-      <label>ابدأ من صفحة <input class="inp" id="wirdNext" type="number" min="1" max="604" onchange="wirdSet()"></label>
-     </div>
-     <p id="wirdInfo" style="text-align:center" aria-live="polite"></p>
-     <progress id="wirdBar" max="604" style="width:100%;accent-color:var(--gold)"></progress>
-     <p class="small-note" id="wirdStats" style="text-align:center"></p>
-     <div class="mushaf-toolbar">
-      <button class="btn" type="button" onclick="wirdOpen()"><span aria-hidden="true">📖</span> افتح الورد</button>
-      <button class="btn btn-gold" type="button" onclick="wirdDone()"><span aria-hidden="true">✅</span> خلصت الورد</button>
-      <button class="btn" type="button" id="wirdUndoBtn" onclick="wirdUndo()"><span aria-hidden="true">↩</span> تراجع</button>
-     </div>
-    </div>
     <div class="card">
      <h3 style="color:var(--gold);margin-bottom:8px">📖 المصحف الشريف والتفسير الميسر</h3>
      <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">اختر السورة واضغط على أي آية لعرض التفسير الميسر فوراً</p>
+     <div class="mushaf-toolbar"><input class="inp" id="qSearch" type="search" style="flex:1;min-width:200px" placeholder="🔍 اسم سورة، أو كلمة من آية، أو 2:255" aria-label="بحث في المصحف" onkeydown="if(event.key==='Enter')quranSearch()"><button class="btn btn-gold" type="button" onclick="quranSearch()">بحث</button></div>
+     <div id="qResults" aria-live="polite"></div>
      <select id="suraSel" onchange="loadSura(this.value)"><option value="">-- اختر السورة --</option></select>
      <div class="mushaf-toolbar">
       <button class="btn" type="button" onclick="changeMushafPage(-1)"><span aria-hidden="true">❮</span> الصفحة السابقة</button><label>صفحة <input class="inp" id="mushafPageNum" type="number" min="1" max="604" value="1" onchange="loadMushafPage(Number(this.value))"></label><button class="btn" type="button" onclick="changeMushafPage(1)">الصفحة التالية ❯</button>
@@ -254,6 +246,7 @@ nav.tabs .tab:last-child{display:none}
        <button class="btn" onclick="prevHPage()"><span aria-hidden="true">◀</span> السابق</button> <span id="hPageLbl" style="margin:0 8px;font-weight:700"></span> <button class="btn" onclick="nextHPage()">التالي ▶</button> <button class="btn" onclick="document.getElementById('hView').style.display='none'">✖</button>
       </div>
      </div>
+     <input class="inp" id="hSearch" type="search" style="width:100%;margin-bottom:12px" placeholder="🔍 ابحث في الكتاب بكلمة أو برقم الحديث" aria-label="بحث في الأحاديث" oninput="hSearchNow()">
      <div id="hList"></div>
     </div>
    </div>
@@ -338,7 +331,7 @@ nav.tabs .tab:last-child{display:none}
     <p class="small-note">من غير دخول بجوجل، البيانات بتتحفظ في متصفحك بس. مع جوجل بتتحفظ على حسابك وتظهر على أي جهاز.</p>
     <img id="avatarPreview" class="avatar" alt="الصورة الشخصية" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23153b31'/%3E%3Ccircle cx='50' cy='36' r='19' fill='%23d4af37'/%3E%3Cellipse cx='50' cy='92' rx='36' ry='32' fill='%23d4af37'/%3E%3C/svg%3E">
     <div class="fg">
-     <label for="uPhoto">📷 الصورة الشخصية</label><input id="uPhoto" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewPhoto(this)">
+     <input class="file-hidden" id="uPhoto" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewPhoto(this)"><label for="uPhoto" class="btn btn-gold pick">📷 اختار صورة</label>
      <p class="small-note">بحد أقصى 1 ميجابايت.</p>
      <button type="button" class="btn" onclick="clearPhoto()">حذف الصورة</button>
     </div>
@@ -368,8 +361,8 @@ nav.tabs .tab:last-child{display:none}
 
 <dialog class="panel" id="sideMenu" aria-label="فهرس الموقع"><button class="btn btn-gold" type="button" onclick="this.closest('dialog').close()"><span aria-hidden="true">✕</span> إغلاق</button><div id="menuList"></div></dialog>
 <dialog class="panel" id="privacy" aria-label="الخصوصية"><h3 style="color:var(--gold)">الخصوصية</h3>
-<p><b>بنحفظ إيه؟</b> لو دخلت بجوجل: اسمك وبريدك، وصورتك لو ضفتها، وتقدمك في ورد القرآن. بتتحفظ على Firebase (خدمة من جوجل) وعلى جهازك. من غير دخول بتتحفظ على جهازك بس.</p>
-<p><b>ليه؟</b> عشان تلاقي ملفك ووردك على أي جهاز.</p>
+<p><b>بنحفظ إيه؟</b> لو دخلت بجوجل: اسمك وبريدك، وصورتك لو ضفتها. بتتحفظ على Firebase (خدمة من جوجل) وعلى جهازك. من غير دخول بتتحفظ على جهازك بس.</p>
+<p><b>ليه؟</b> عشان تلاقي ملفك على أي جهاز.</p>
 <p><b>خدمات خارجية:</b> البث والمصحف والأحاديث والمواقيت بتيجي من مواقع تانية، وممكن تسجّل بيانات تقنية زي عنوان IP.</p>
 <p><b>مسح بياناتك:</b> تسجيل الخروج بيمسح من الجهاز بس. للمسح النهائي ابعتلنا على واتساب 01062906883 ومعاك بريدك.</p>
 <button class="btn btn-gold" type="button" onclick="this.closest('dialog').close()">إغلاق</button></dialog>
@@ -435,8 +428,6 @@ async function syncUser(u) {
     const snap = await userDoc(u.uid).get();
     const cloud = snap.exists ? snap.data() : {};
     const { wird, ...profile } = cloud;
-    if (wird) wirdFromCloud(wird);
-    else if (wirdGet().at) await userDoc(u.uid).set({ wird: wirdGet() }, { merge: true });
     if (profile.email) data = profile;
     else await userDoc(u.uid).set(data, { merge: true });
   } catch (e) { console.error('Firestore', e); }
@@ -455,7 +446,7 @@ async function googleSignIn() {
 }
 const avatarDefault=document.getElementById('avatarPreview').src;
 let pendingPhoto=null;
-function previewPhoto(el){const f=el.files&&el.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>1024*1024){alert('اختار صورة JPG أو PNG أو WebP أقل من 1 ميجابايت');el.value='';return;}const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const small=c.toDataURL('image/jpeg',0.85);pendingPhoto=small;document.getElementById('avatarPreview').src=pendingPhoto;};im.src=reader.result;};reader.readAsDataURL(f);}
+function previewPhoto(el){const f=el.files&&el.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>1024*1024){alert('اختار صورة JPG أو PNG أو WebP أقل من 1 ميجابايت');el.value='';return;}const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,512/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const small=c.toDataURL('image/jpeg',0.85);pendingPhoto=small;document.getElementById('avatarPreview').src=pendingPhoto;};im.src=reader.result;};reader.readAsDataURL(f);}
 function clearPhoto(){pendingPhoto='';document.getElementById('avatarPreview').src=avatarDefault;document.getElementById('uPhoto').value='';}
 function saveLocalAcc() {
   const email = document.getElementById('uEmail').value.trim();
@@ -471,7 +462,7 @@ function saveLocalAcc() {
 }
 function logoutAll() {
   localStorage.removeItem('qUser');
-  localStorage.removeItem('wird'); wirdShow();
+  localStorage.removeItem('wird');
   if (fbAuth) fbAuth.signOut().catch(()=>{});
   renderUser(); closeModal();
 }
@@ -479,12 +470,12 @@ function renderUser() {
   const u = readSavedProfile();
   const btn = document.getElementById('authBtn');
   if (u && (u.name || u.email)) {
-    btn.textContent = '👤 ' + (u.name || u.email.split('@')[0]);if(u.photo){const img=document.createElement('img');img.src=u.photo;img.className='avatar-mini';img.alt='';btn.prepend(img);}document.getElementById('avatarPreview').src=u.photo||avatarDefault;
+    setTopPhoto(btn,u.photo);document.getElementById('avatarPreview').src=bigPhoto(u.photo);
     document.getElementById('uName').value = u.name || '';
     document.getElementById('uEmail').value = u.email || '';
     document.getElementById('outBtn').style.display = 'block';
   } else {
-    btn.textContent = '👤 ملفي';document.getElementById('avatarPreview').src=avatarDefault;
+    setTopPhoto(btn,'');document.getElementById('avatarPreview').src=avatarDefault;
     document.getElementById('outBtn').style.display = 'none';
   }
 }
@@ -685,15 +676,14 @@ function showAz(k,focusIndex=-1){
   const c = localAzkar[k];
   document.getElementById('azTitle').textContent = c.t;
   const list = document.getElementById('azList'); list.innerHTML = '';
-  const saved=getAzProgress(),counts=getAzCounts()[k]||{};
-  const selector=document.getElementById('azProgressCategory');if(selector&&Array.from(selector.options).some(o=>o.value===k)){selector.value=k;updateAzVisual()}
+  const counts={};
   c.items.forEach((it,index) => {
     let rem = Math.max(0,it.c-(Number(counts[index])||0));
     const card = document.createElement('div'); card.className = 'zcard';
     card.innerHTML = `<p class="qf">${it.z}</p><div class="zfoot"><span style="color:var(--muted);font-size:.85rem">التكرار: ${it.c}</span><button class="cbtn">${rem}</button></div>`;
     const b = card.querySelector('.cbtn');
     if(rem===0){b.textContent='✓ تم';b.classList.add('done');}
-    b.onclick = () => { if(rem>0)rem--;if(rem===0){b.textContent='✓ تم';b.classList.add('done');}else b.textContent=rem;saveAzProgress(k,index,rem);saveAzCount(k,index,rem); };
+    b.onclick = () => { if(rem>0)rem--;if(rem===0){b.textContent='✓ تم';b.classList.add('done');}else b.textContent=rem;};
     if(it.fadl){const fd=document.createElement('p');fd.className='fadl';fd.textContent='💎 فضل القراءة: '+it.fadl;card.appendChild(fd);}
     list.appendChild(card);if(it.ref)loadVerse(it.ref,card.querySelector('.qf'));
     if(index===focusIndex){card.style.outline='2px solid var(--gold)';setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'center'}),100)}
@@ -701,7 +691,6 @@ function showAz(k,focusIndex=-1){
   const v = document.getElementById('azView'); v.style.display='block'; v.scrollIntoView({behavior:'smooth'});
 }
 
-updateAzProgressInfo();updateAzVisual();
 fetch('https://api.alquran.cloud/v1/surah').then(r=>r.json()).then(d=>{
   const s = document.getElementById('suraSel');
   d.data.forEach(x=>{ const o=document.createElement('option'); o.value=x.number; o.textContent=`${x.number}. ${x.name} (${x.numberOfAyahs} آية)`; s.appendChild(o); });
@@ -721,7 +710,7 @@ async function loadMushafPage(n){
     mushafPage=page;try{localStorage.setItem(MUSHAF_SAVE_KEY,String(page))}catch(e){}updateMushafSavedInfo();document.getElementById('mushafPageNum').value=page;status.textContent='الصفحة '+page+' من 604 • اضغط على الآية لعرض التفسير الميسر';
     let lastSurah=0;const para=document.createElement('div');para.className='mushaf-text';
     for(const a of j.data.ayahs){if(a.surah.number!==lastSurah){const heading=document.createElement('div');heading.className='mushaf-heading';heading.textContent=a.surah.name;para.appendChild(heading);lastSurah=a.surah.number;}
-      const span=document.createElement('span');span.className='mushaf-verse';span.textContent=a.text+' ';
+      const span=document.createElement('span');span.className='mushaf-verse';span.dataset.k=a.surah.number+':'+a.numberInSurah;span.textContent=a.text+' ';
       const number=document.createElement('span');number.className='mushaf-verse-number';number.textContent='﴿'+a.numberInSurah+'﴾ ';
       span.appendChild(number);span.title='اضغط لعرض التفسير';span.onclick=()=>showVerseTafsir(a.surah.number,a.numberInSurah,span);para.appendChild(span);
     }
@@ -764,14 +753,18 @@ function hadithBook(id){
     hbCache[id]=fetch(bk.url).then(r=>{if(!r.ok)throw Error();return r.json();}).then(j=>{const arr=(j.hadiths||[]).map((h,i)=>({n:h.hadithnumber??h.arabicnumber??(i+1),t:h.text||h.arabic||''})).filter(h=>h.t);if(!arr.length)throw Error();return arr;}).catch(e=>{delete hbCache[id];throw e;});}
   return hbCache[id];
 }
-function openHadithBook(id){curBook=id;curPage=1;document.getElementById('hTitle').textContent=booksList.find(b=>b.id===id).name;fetchHadiths();}
+function openHadithBook(id){curBook=id;curPage=1;document.getElementById('hSearch').value='';document.getElementById('hTitle').textContent=booksList.find(b=>b.id===id).name;fetchHadiths();}
 function fetchHadiths(){
   const v=document.getElementById('hView'), l=document.getElementById('hList');
   v.style.display='block'; l.innerHTML='<p style="color:var(--gold);text-align:center">⏳ جاري تحميل الكتاب...</p>';
-  hadithBook(curBook).then(arr=>{
-    const pages=Math.ceil(arr.length/HB_PER); curPage=Math.min(Math.max(1,curPage),pages);
+  hadithBook(curBook).then(all=>{
+    const q=normAr(document.getElementById('hSearch').value);
+    const arr=!q?all:all.filter(h=>/^\d+$/.test(q)?String(h.n)===q:normAr(h.t).includes(q));
+    const pages=Math.max(1,Math.ceil(arr.length/HB_PER)); curPage=Math.min(Math.max(1,curPage),pages);
     document.getElementById('hPageLbl').textContent='صفحة '+curPage+' من '+pages;
-    l.innerHTML=arr.slice((curPage-1)*HB_PER,curPage*HB_PER).map(h=>'<div class="zcard"><p class="qf">'+h.t+'</p><span style="color:var(--gold);font-size:.82rem">حديث رقم: '+h.n+'</span></div>').join('');
+    l.textContent='';
+    if(!arr.length)l.textContent='لا توجد نتائج.';
+    arr.slice((curPage-1)*HB_PER,curPage*HB_PER).forEach(h=>{const c=document.createElement('div');c.className='zcard';const p=document.createElement('p');p.className='qf';p.textContent=h.t;const n=document.createElement('span');n.style.cssText='color:var(--gold);font-size:.9rem';n.textContent='حديث رقم: '+h.n;c.append(p,n);l.appendChild(c);});
     v.scrollIntoView({behavior:'smooth',block:'start'});
   }).catch(()=>{
     document.getElementById('hPageLbl').textContent='';
@@ -784,23 +777,16 @@ function prevHPage(){ if(curPage>1){ curPage--; fetchHadiths(); } }
 
 const libraryData={"قصص الأنبياء": [["آدم", "البقرة 30-39"], ["نوح", "سورة نوح"], ["هود", "الأعراف 65-72"], ["صالح", "هود 61-68"], ["إبراهيم", "البقرة 124-129"], ["لوط", "هود 77-83"], ["إسماعيل", "مريم 54-55"], ["إسحاق", "هود 71-73"], ["يعقوب", "سورة يوسف"], ["يوسف", "سورة يوسف"], ["شعيب", "هود 84-95"], ["أيوب", "الأنبياء 83-84"], ["ذو الكفل", "الأنبياء 85-86"], ["موسى", "سورة القصص"], ["هارون", "طه 29-36"], ["داود", "ص 17-26"], ["سليمان", "النمل 15-44"], ["إلياس", "الصافات 123-132"], ["اليسع", "الأنعام 86"], ["يونس", "الصافات 139-148"], ["زكريا", "مريم 2-15"], ["يحيى", "مريم 12-15"], ["عيسى", "آل عمران 45-59"], ["محمد ﷺ", "الأحزاب 21"]], "سير الصحابة": [["أبو بكر الصديق", "التوبة 40"], ["عمر بن الخطاب", "سير أعلام النبلاء"], ["عثمان بن عفان", "سير أعلام النبلاء"], ["علي بن أبي طالب", "الطبقات الكبرى"], ["خديجة بنت خويلد", "السيرة النبوية"], ["عائشة بنت أبي بكر", "الإصابة في تمييز الصحابة"], ["فاطمة الزهراء", "سير أعلام النبلاء"], ["بلال بن رباح", "أسد الغابة"], ["خالد بن الوليد", "البداية والنهاية"], ["حمزة بن عبد المطلب", "السيرة النبوية"], ["مصعب بن عمير", "الطبقات الكبرى"], ["سلمان الفارسي", "سير أعلام النبلاء"], ["أبو هريرة", "الإصابة"], ["عبد الله بن عباس", "سير أعلام النبلاء"], ["عبد الله بن مسعود", "سير أعلام النبلاء"], ["أبو عبيدة بن الجراح", "أسد الغابة"], ["سعد بن أبي وقاص", "سير أعلام النبلاء"], ["الزبير بن العوام", "الطبقات الكبرى"], ["طلحة بن عبيد الله", "سير أعلام النبلاء"], ["أنس بن مالك", "الإصابة"]], "السلف الصالح والعلماء": [["الحسن البصري", "سير أعلام النبلاء"], ["سعيد بن المسيب", "سير أعلام النبلاء"], ["عمر بن عبد العزيز", "البداية والنهاية"], ["أبو حنيفة", "سير أعلام النبلاء"], ["الإمام مالك", "الموطأ"], ["الإمام الشافعي", "الرسالة"], ["أحمد بن حنبل", "المسند"], ["البخاري", "صحيح البخاري"], ["مسلم", "صحيح مسلم"], ["النووي", "رياض الصالحين"], ["ابن حجر العسقلاني", "فتح الباري"], ["ابن كثير", "البداية والنهاية"], ["الذهبي", "سير أعلام النبلاء"], ["ابن القيم", "زاد المعاد"]], "فهرس الكتب الإسلامية": [["صحيح البخاري", "ابحث عن الكتاب للقراءة من مصدره"], ["صحيح مسلم", "ابحث عن الكتاب للقراءة من مصدره"], ["سنن أبي داود", "ابحث عن الكتاب للقراءة من مصدره"], ["جامع الترمذي", "ابحث عن الكتاب للقراءة من مصدره"], ["سنن النسائي", "ابحث عن الكتاب للقراءة من مصدره"], ["سنن ابن ماجه", "ابحث عن الكتاب للقراءة من مصدره"], ["مسند أحمد", "ابحث عن الكتاب للقراءة من مصدره"], ["موطأ مالك", "ابحث عن الكتاب للقراءة من مصدره"], ["سنن الدارمي", "ابحث عن الكتاب للقراءة من مصدره"], ["رياض الصالحين", "ابحث عن الكتاب للقراءة من مصدره"], ["الأربعون النووية", "ابحث عن الكتاب للقراءة من مصدره"], ["الشمائل المحمدية", "ابحث عن الكتاب للقراءة من مصدره"], ["الأدب المفرد", "ابحث عن الكتاب للقراءة من مصدره"], ["البداية والنهاية", "ابحث عن الكتاب للقراءة من مصدره"], ["سير أعلام النبلاء", "ابحث عن الكتاب للقراءة من مصدره"], ["الإصابة في تمييز الصحابة", "ابحث عن الكتاب للقراءة من مصدره"], ["أسد الغابة", "ابحث عن الكتاب للقراءة من مصدره"], ["الطبقات الكبرى", "ابحث عن الكتاب للقراءة من مصدره"], ["زاد المعاد", "ابحث عن الكتاب للقراءة من مصدره"], ["الرحيق المختوم", "ابحث عن الكتاب للقراءة من مصدره"]]};let libSelected='';
 function renderLibrary(){const q=document.getElementById('libSearch').value.trim(),box=document.getElementById('libCats');box.innerHTML='';Object.entries(libraryData).forEach(([cat,arr])=>{const count=arr.filter(x=>x.join(' ').includes(q)).length;if(!count)return;const b=document.createElement('button');b.type='button';b.className='item';b.textContent=cat+' ('+count+')';b.onclick=()=>showLibrary(cat);box.appendChild(b);});if(libSelected)showLibrary(libSelected,false);}
-function showLibrary(cat,scroll=true){libSelected=cat;const q=document.getElementById('libSearch').value.trim(),items=libraryData[cat].filter(x=>x.join(' ').includes(q)),box=document.getElementById('libList');box.innerHTML='';document.getElementById('libTitle').textContent=cat+' • '+items.length+' مدخل';items.forEach(([title,ref])=>{const a=document.createElement('article');a.className='zcard library-book';const h=document.createElement('h4');h.textContent=title;const p=document.createElement('p');p.textContent='للمطالعة: '+ref;const link=document.createElement('a');link.href='#libView';link.textContent='📖 اقرأ داخل الموقع';link.onclick=(ev)=>{ev.preventDefault();openLibraryReader(title,ref,a);};a.append(h,p,link);box.appendChild(a);});document.getElementById('libView').style.display='block';if(scroll)document.getElementById('libView').scrollIntoView({behavior:'smooth'});}
+function showLibrary(cat,scroll=true){libSelected=cat;const q=document.getElementById('libSearch').value.trim(),items=libraryData[cat].filter(x=>x.join(' ').includes(q)),box=document.getElementById('libList');box.innerHTML='';document.getElementById('libTitle').textContent=cat+' • '+items.length+' مدخل';items.forEach(([title,ref])=>{const a=document.createElement('article');a.className='zcard library-book';const h=document.createElement('h4');h.textContent=title;a.append(h);fillLibEntry(a,title,ref);box.appendChild(a);});document.getElementById('libView').style.display='block';if(scroll)document.getElementById('libView').scrollIntoView({behavior:'smooth'});}
 
-function openLibraryReader(title,ref,article){
-  const bookInfo={"صحيح البخاري": "جمعه محمد بن إسماعيل البخاري (ت 256هـ)، وهو عند جمهور أهل السنة أصح كتاب بعد القرآن. رتبه على أبواب الفقه والعقيدة والسيرة، واشترط فيه شروطًا دقيقة لصحة الإسناد.", "صحيح مسلم": "جمعه مسلم بن الحجاج النيسابوري (ت 261هـ)، تلميذ البخاري. يمتاز بحسن الترتيب وجمع طرق الحديث الواحد في موضع واحد.", "سنن أبي داود": "لأبي داود السجستاني (ت 275هـ). اهتم فيه بأحاديث الأحكام، ونبّه على كثير مما فيه ضعف شديد.", "جامع الترمذي": "لأبي عيسى الترمذي (ت 279هـ). يذكر درجة الحديث وأقوال الفقهاء في المسألة.", "سنن النسائي": "لأحمد بن شعيب النسائي (ت 303هـ). والمتداول هو «المجتبى»، ويعرف بالدقة في نقد الرواة وبيان العلل.", "سنن ابن ماجه": "لمحمد بن يزيد بن ماجه القزويني (ت 273هـ)، وهو سادس الكتب الستة، وفيه أحاديث زائدة على الخمسة بعضها ضعيف.", "مسند أحمد": "للإمام أحمد بن حنبل (ت 241هـ). من أكبر دواوين السنة، ومرتب على أسماء الصحابة.", "موطأ مالك": "للإمام مالك بن أنس (ت 179هـ). من أقدم كتب الحديث والفقه، ويجمع الأحاديث وآثار الصحابة والتابعين وعمل أهل المدينة.", "سنن الدارمي": "لعبد الله بن عبد الرحمن الدارمي (ت 255هـ). مرتب على الأبواب، وله مقدمة مشهورة في اتباع السنة وفضل العلم.", "الأدب المفرد": "للإمام البخاري، جمع فيه أحاديث وآثارًا في الأخلاق والآداب كبر الوالدين وصلة الرحم وحسن الجوار.", "رياض الصالحين": "للإمام النووي (ت 676هـ). مختارات من الحديث في الأخلاق والعبادات والرقائق، مع آيات في صدر الأبواب.", "الأربعون النووية": "اثنان وأربعون حديثًا جمعها النووي، كل منها أصل من أصول الدين، وهي من أشهر ما يحفظه المبتدئون.", "بلوغ المرام": "لابن حجر العسقلاني (ت 852هـ). مختصر في أحاديث الأحكام مع بيان من خرّجها.", "عمدة الأحكام": "لعبد الغني المقدسي (ت 600هـ). أحاديث أحكام مختارة من صحيحي البخاري ومسلم.", "الترغيب والترهيب": "للحافظ المنذري (ت 656هـ). يجمع أحاديث الحث على الطاعات والتحذير من المعاصي، وفيه الصحيح والضعيف.", "الشمائل المحمدية": "للإمام الترمذي، في وصف خِلقة النبي ﷺ وأخلاقه وهديه في حياته اليومية.", "تفسير الطبري (جامع البيان)": "لمحمد بن جرير الطبري (ت 310هـ). من أهم التفاسير بالمأثور، يعرض أقوال السلف ويرجّح بينها.", "تفسير ابن كثير": "لإسماعيل بن كثير (ت 774هـ). يفسر القرآن بالقرآن ثم بالسنة وأقوال الصحابة والتابعين.", "تفسير القرطبي (الجامع لأحكام القرآن)": "لأبي عبد الله القرطبي (ت 671هـ). يعتني باستنباط الأحكام الفقهية واللغة والقراءات.", "تفسير السعدي (تيسير الكريم الرحمن)": "لعبد الرحمن السعدي (ت 1376هـ). تفسير سهل العبارة يركز على المعنى والفوائد.", "تفسير البغوي (معالم التنزيل)": "للحسين بن مسعود البغوي (ت 516هـ). تفسير متوسط يعتمد على المأثور.", "تفسير الجلالين": "بدأه جلال الدين المحلي وأتمه جلال الدين السيوطي. تفسير موجز جدًا يشرح الألفاظ والمعاني.", "في ظلال القرآن": "لسيد قطب (ت 1966م). تأملات أدبية وفكرية في السور، وقد انتقد بعض العلماء مواضع منه.", "التحرير والتنوير": "للطاهر ابن عاشور (ت 1973م). تفسير موسع يعتني بالبلاغة واللغة ومقاصد الشريعة.", "التفسير الميسر": "أعدته نخبة من العلماء ونشره مجمع الملك فهد، بعبارة واضحة ومختصرة.", "السيرة النبوية": "لعبد الملك بن هشام، هذّب فيها سيرة ابن إسحاق، وهي من أهم مصادر السيرة.", "الرحيق المختوم": "لصفي الرحمن المباركفوري. سيرة مرتبة وميسرة، فازت بجائزة رابطة العالم الإسلامي.", "زاد المعاد في هدي خير العباد": "لابن القيم (ت 751هـ). يجمع بين السيرة وهدي النبي ﷺ في العبادات والمعاملات والطب.", "زاد المعاد": "لابن القيم (ت 751هـ). يجمع بين السيرة وهدي النبي ﷺ في العبادات والمعاملات والطب.", "البداية والنهاية": "تاريخ لابن كثير يبدأ من بدء الخلق وقصص الأنبياء، ثم السيرة وتاريخ الإسلام، ثم أشراط الساعة.", "الروض الأنف": "لأبي القاسم السهيلي (ت 581هـ). شرح لسيرة ابن هشام يوضح الغريب والأنساب.", "فقه السيرة": "لمحمد الغزالي (ت 1996م). يعرض السيرة مع استخلاص الدروس والعبر.", "الداء والدواء": "لابن القيم، ويعرف أيضًا بـ«الجواب الكافي». يتناول آثار الذنوب وعلاج أمراض القلوب بالتوبة والدعاء.", "مدارج السالكين": "لابن القيم. شرح لكتاب «منازل السائرين» للهروي، في منازل العبودية حول «إياك نعبد وإياك نستعين».", "إغاثة اللهفان": "لابن القيم. يتحدث عن أمراض القلب ومكايد الشيطان وطرق النجاة منها.", "الوابل الصيب": "لابن القيم. في فضل الذكر وفوائده وأذكار المسلم.", "حلية الأولياء": "لأبي نعيم الأصبهاني (ت 430هـ). تراجم للعبّاد والزهاد وأقوالهم، وفيه روايات تحتاج إلى تحقق.", "صفة الصفوة": "لابن الجوزي (ت 597هـ). تراجم للصالحين، هذّب فيه «حلية الأولياء».", "الزهد": "للإمام أحمد بن حنبل. أحاديث وآثار في الزهد ورقة القلب.", "سير أعلام النبلاء": "للإمام الذهبي (ت 748هـ). موسوعة تراجم للأعلام من الصحابة حتى عصره.", "الإصابة في تمييز الصحابة": "لابن حجر العسقلاني. من أوسع الكتب في أسماء الصحابة وتراجمهم.", "أسد الغابة": "لعز الدين ابن الأثير (ت 630هـ). تراجم للصحابة مرتبة على حروف المعجم.", "الطبقات الكبرى": "لمحمد بن سعد (ت 230هـ). تراجم للسيرة والصحابة والتابعين مرتبة على الطبقات.", "تعطير الأنام في تعبير المنام": "لعبد الغني النابلسي (ت 1143هـ). معجم لرموز الأحلام مرتب على الحروف، وتعبيراته ظنية.", "تفسير الأحلام": "كتاب متداول منسوب لمحمد بن سيرين، ونسبته إليه غير ثابتة عند كثير من الباحثين، وتعبيراته ظنية."};
-  document.querySelectorAll('.book-reader').forEach(x=>x.remove());
-  const box=document.createElement('section');box.className='book-reader';const h=document.createElement('h3');h.textContent=title;box.appendChild(h);
-  const desc=document.createElement('p');desc.textContent='نبذة تعريفية';box.appendChild(desc);
-  const para=document.createElement('p');para.textContent='مرجع المطالعة: '+ref;box.appendChild(para);
+const bookInfo={"صحيح البخاري": "جمعه محمد بن إسماعيل البخاري (ت 256هـ)، وهو عند جمهور أهل السنة أصح كتاب بعد القرآن. رتبه على أبواب الفقه والعقيدة والسيرة، واشترط فيه شروطًا دقيقة لصحة الإسناد.", "صحيح مسلم": "جمعه مسلم بن الحجاج النيسابوري (ت 261هـ)، تلميذ البخاري. يمتاز بحسن الترتيب وجمع طرق الحديث الواحد في موضع واحد.", "سنن أبي داود": "لأبي داود السجستاني (ت 275هـ). اهتم فيه بأحاديث الأحكام، ونبّه على كثير مما فيه ضعف شديد.", "جامع الترمذي": "لأبي عيسى الترمذي (ت 279هـ). يذكر درجة الحديث وأقوال الفقهاء في المسألة.", "سنن النسائي": "لأحمد بن شعيب النسائي (ت 303هـ). والمتداول هو «المجتبى»، ويعرف بالدقة في نقد الرواة وبيان العلل.", "سنن ابن ماجه": "لمحمد بن يزيد بن ماجه القزويني (ت 273هـ)، وهو سادس الكتب الستة، وفيه أحاديث زائدة على الخمسة بعضها ضعيف.", "مسند أحمد": "للإمام أحمد بن حنبل (ت 241هـ). من أكبر دواوين السنة، ومرتب على أسماء الصحابة.", "موطأ مالك": "للإمام مالك بن أنس (ت 179هـ). من أقدم كتب الحديث والفقه، ويجمع الأحاديث وآثار الصحابة والتابعين وعمل أهل المدينة.", "سنن الدارمي": "لعبد الله بن عبد الرحمن الدارمي (ت 255هـ). مرتب على الأبواب، وله مقدمة مشهورة في اتباع السنة وفضل العلم.", "الأدب المفرد": "للإمام البخاري، جمع فيه أحاديث وآثارًا في الأخلاق والآداب كبر الوالدين وصلة الرحم وحسن الجوار.", "رياض الصالحين": "للإمام النووي (ت 676هـ). مختارات من الحديث في الأخلاق والعبادات والرقائق، مع آيات في صدر الأبواب.", "الأربعون النووية": "اثنان وأربعون حديثًا جمعها النووي، كل منها أصل من أصول الدين، وهي من أشهر ما يحفظه المبتدئون.", "بلوغ المرام": "لابن حجر العسقلاني (ت 852هـ). مختصر في أحاديث الأحكام مع بيان من خرّجها.", "عمدة الأحكام": "لعبد الغني المقدسي (ت 600هـ). أحاديث أحكام مختارة من صحيحي البخاري ومسلم.", "الترغيب والترهيب": "للحافظ المنذري (ت 656هـ). يجمع أحاديث الحث على الطاعات والتحذير من المعاصي، وفيه الصحيح والضعيف.", "الشمائل المحمدية": "للإمام الترمذي، في وصف خِلقة النبي ﷺ وأخلاقه وهديه في حياته اليومية.", "تفسير الطبري (جامع البيان)": "لمحمد بن جرير الطبري (ت 310هـ). من أهم التفاسير بالمأثور، يعرض أقوال السلف ويرجّح بينها.", "تفسير ابن كثير": "لإسماعيل بن كثير (ت 774هـ). يفسر القرآن بالقرآن ثم بالسنة وأقوال الصحابة والتابعين.", "تفسير القرطبي (الجامع لأحكام القرآن)": "لأبي عبد الله القرطبي (ت 671هـ). يعتني باستنباط الأحكام الفقهية واللغة والقراءات.", "تفسير السعدي (تيسير الكريم الرحمن)": "لعبد الرحمن السعدي (ت 1376هـ). تفسير سهل العبارة يركز على المعنى والفوائد.", "تفسير البغوي (معالم التنزيل)": "للحسين بن مسعود البغوي (ت 516هـ). تفسير متوسط يعتمد على المأثور.", "تفسير الجلالين": "بدأه جلال الدين المحلي وأتمه جلال الدين السيوطي. تفسير موجز جدًا يشرح الألفاظ والمعاني.", "في ظلال القرآن": "لسيد قطب (ت 1966م). تأملات أدبية وفكرية في السور، وقد انتقد بعض العلماء مواضع منه.", "التحرير والتنوير": "للطاهر ابن عاشور (ت 1973م). تفسير موسع يعتني بالبلاغة واللغة ومقاصد الشريعة.", "التفسير الميسر": "أعدته نخبة من العلماء ونشره مجمع الملك فهد، بعبارة واضحة ومختصرة.", "السيرة النبوية": "لعبد الملك بن هشام، هذّب فيها سيرة ابن إسحاق، وهي من أهم مصادر السيرة.", "الرحيق المختوم": "لصفي الرحمن المباركفوري. سيرة مرتبة وميسرة، فازت بجائزة رابطة العالم الإسلامي.", "زاد المعاد في هدي خير العباد": "لابن القيم (ت 751هـ). يجمع بين السيرة وهدي النبي ﷺ في العبادات والمعاملات والطب.", "زاد المعاد": "لابن القيم (ت 751هـ). يجمع بين السيرة وهدي النبي ﷺ في العبادات والمعاملات والطب.", "البداية والنهاية": "تاريخ لابن كثير يبدأ من بدء الخلق وقصص الأنبياء، ثم السيرة وتاريخ الإسلام، ثم أشراط الساعة.", "الروض الأنف": "لأبي القاسم السهيلي (ت 581هـ). شرح لسيرة ابن هشام يوضح الغريب والأنساب.", "فقه السيرة": "لمحمد الغزالي (ت 1996م). يعرض السيرة مع استخلاص الدروس والعبر.", "الداء والدواء": "لابن القيم، ويعرف أيضًا بـ«الجواب الكافي». يتناول آثار الذنوب وعلاج أمراض القلوب بالتوبة والدعاء.", "مدارج السالكين": "لابن القيم. شرح لكتاب «منازل السائرين» للهروي، في منازل العبودية حول «إياك نعبد وإياك نستعين».", "إغاثة اللهفان": "لابن القيم. يتحدث عن أمراض القلب ومكايد الشيطان وطرق النجاة منها.", "الوابل الصيب": "لابن القيم. في فضل الذكر وفوائده وأذكار المسلم.", "حلية الأولياء": "لأبي نعيم الأصبهاني (ت 430هـ). تراجم للعبّاد والزهاد وأقوالهم، وفيه روايات تحتاج إلى تحقق.", "صفة الصفوة": "لابن الجوزي (ت 597هـ). تراجم للصالحين، هذّب فيه «حلية الأولياء».", "الزهد": "للإمام أحمد بن حنبل. أحاديث وآثار في الزهد ورقة القلب.", "سير أعلام النبلاء": "للإمام الذهبي (ت 748هـ). موسوعة تراجم للأعلام من الصحابة حتى عصره.", "الإصابة في تمييز الصحابة": "لابن حجر العسقلاني. من أوسع الكتب في أسماء الصحابة وتراجمهم.", "أسد الغابة": "لعز الدين ابن الأثير (ت 630هـ). تراجم للصحابة مرتبة على حروف المعجم.", "الطبقات الكبرى": "لمحمد بن سعد (ت 230هـ). تراجم للسيرة والصحابة والتابعين مرتبة على الطبقات.", "تعطير الأنام في تعبير المنام": "لعبد الغني النابلسي (ت 1143هـ). معجم لرموز الأحلام مرتب على الحروف، وتعبيراته ظنية.", "تفسير الأحلام": "كتاب متداول منسوب لمحمد بن سيرين، ونسبته إليه غير ثابتة عند كثير من الباحثين، وتعبيراته ظنية."};
+function fillLibEntry(a,title,ref){
+  const add=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;a.appendChild(e);return e;};
+  const text=bookInfo[title]||bios[title];if(text)add('p',text,'qf');
+  add('p','المرجع: '+ref,'small-note');
   const hb=booksList.find(x=>x.name===title);
-  if(hb){const btn=document.createElement('button');btn.className='btn btn-gold';btn.textContent='📜 اقرأ الكتاب داخل الموقع';btn.onclick=()=>{goTab('hadith',document.querySelectorAll('.tab')[3]);openHadithBook(hb.id);};box.appendChild(btn);}
-  else if(libraryData['قصص الأنبياء'].some(x=>x[0]===title)){
-    const p=document.createElement('p');p.textContent='اقرأ القصة من الآيات القرآنية المشار إليها أعلاه داخل المصحف والتفسير، دون إعادة كتابة النص القرآني يدويًا.';box.appendChild(p);
-    const b=document.createElement('button');b.className='btn btn-gold';b.textContent='📖 افتح المصحف داخل الموقع';b.onclick=()=>goTab('quran',document.querySelectorAll('.tab')[2]);box.appendChild(b);
-  }
-  const info=bookInfo[title]||bios[title];
-  if(info){const sp=document.createElement('p');sp.className='qf';sp.style.cssText='margin:12px 0';sp.textContent=info;box.insertBefore(sp,desc.nextSibling);}
-  article.appendChild(box);box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(hb){add('button','📜 أحاديث الكتاب','btn').onclick=()=>{goTab('hadith',document.querySelectorAll('.tab')[3]);openHadithBook(hb.id);};}
+  else if(libraryData['قصص الأنبياء'].some(x=>x[0]===title)){add('button','📖 افتح المصحف','btn').onclick=()=>goTab('quran',document.querySelectorAll('.tab')[2]);}
 }
 
 Object.assign(libraryData, {"كتب الحديث": [["صحيح البخاري", "الإمام البخاري"], ["صحيح مسلم", "الإمام مسلم"], ["سنن أبي داود", "أبو داود السجستاني"], ["جامع الترمذي", "الإمام الترمذي"], ["سنن النسائي", "الإمام النسائي"], ["سنن ابن ماجه", "ابن ماجه القزويني"], ["مسند أحمد", "الإمام أحمد بن حنبل"], ["موطأ مالك", "الإمام مالك"], ["سنن الدارمي", "الإمام الدارمي"], ["الأدب المفرد", "الإمام البخاري"], ["رياض الصالحين", "الإمام النووي"], ["الأربعون النووية", "الإمام النووي"], ["بلوغ المرام", "ابن حجر العسقلاني"], ["عمدة الأحكام", "عبد الغني المقدسي"], ["الترغيب والترهيب", "المنذري"], ["الشمائل المحمدية", "الإمام الترمذي"]], "كتب التفسير": [["تفسير الطبري (جامع البيان)", "ابن جرير الطبري"], ["تفسير ابن كثير", "ابن كثير"], ["تفسير القرطبي (الجامع لأحكام القرآن)", "القرطبي"], ["تفسير السعدي (تيسير الكريم الرحمن)", "عبد الرحمن السعدي"], ["تفسير البغوي (معالم التنزيل)", "البغوي"], ["تفسير الجلالين", "جلال الدين المحلي وجلال الدين السيوطي"], ["في ظلال القرآن", "سيد قطب"], ["التحرير والتنوير", "ابن عاشور"], ["التفسير الميسر", "مجمع الملك فهد"]], "كتب السيرة النبوية": [["السيرة النبوية", "ابن هشام"], ["الرحيق المختوم", "صفي الرحمن المباركفوري"], ["زاد المعاد في هدي خير العباد", "ابن القيم"], ["البداية والنهاية", "ابن كثير"], ["الروض الأنف", "السهيلي"], ["فقه السيرة", "محمد الغزالي"]], "كتب السلف الصالح": [["الداء والدواء", "ابن القيم"], ["مدارج السالكين", "ابن القيم"], ["إغاثة اللهفان", "ابن القيم"], ["الوابل الصيب", "ابن القيم"], ["حلية الأولياء", "أبو نعيم الأصبهاني"], ["صفة الصفوة", "ابن الجوزي"], ["الزهد", "الإمام أحمد بن حنبل"]], "كتب تفسير الأحلام": [["تعطير الأنام في تعبير المنام", "عبد الغني النابلسي"], ["تفسير الأحلام", "منسوب لابن سيرين"]]});
@@ -1019,37 +1005,6 @@ updateDailyContent();setInterval(updateDailyContent,30000);
 
 ;
 
-const wirdDef={n:4,next:1,khatma:0,days:0,last:'',prev:null,at:0};
-function wirdGet(){try{return Object.assign({},wirdDef,JSON.parse(localStorage.getItem('wird')||'{}'));}catch(e){return {...wirdDef};}}
-function wirdSave(w){
-  w.at=Date.now();localStorage.setItem('wird',JSON.stringify(w));wirdShow();
-  const u=fbAuth&&fbAuth.currentUser;
-  if(u){try{userDoc(u.uid).set({wird:w},{merge:true}).catch(e=>console.error(e));}catch(e){console.error(e);}}
-}
-function wirdShow(){
-  const w=wirdGet(),end=Math.min(604,w.next+w.n-1),done=w.last===cairoDay().iso;
-  document.getElementById('wirdN').value=w.n;document.getElementById('wirdNext').value=w.next;
-  document.getElementById('wirdInfo').textContent=(done?'✅ خلصت ورد النهارده. الورد الجاي: ':'ورد النهارده: ')+(end>w.next?'من صفحة '+w.next+' إلى '+end:'صفحة '+w.next);
-  document.getElementById('wirdBar').value=w.next-1;
-  document.getElementById('wirdStats').textContent='قرأت '+(w.next-1)+' من 604 صفحة • أيام القراءة: '+w.days+' • الختمات: '+w.khatma;
-  document.getElementById('wirdUndoBtn').style.display=w.prev?'':'none';
-}
-function wirdSet(){
-  const w=wirdGet(),clamp=(v,d)=>{v=Math.trunc(Number(v));return v>=1&&v<=604?v:d;};
-  w.n=clamp(document.getElementById('wirdN').value,w.n);w.next=clamp(document.getElementById('wirdNext').value,w.next);w.prev=null;wirdSave(w);
-}
-function wirdDone(){
-  const w=wirdGet(),today=cairoDay().iso;
-  w.prev={next:w.next,khatma:w.khatma,days:w.days,last:w.last};
-  if(w.last!==today)w.days++;
-  w.last=today;w.next+=w.n;
-  if(w.next>604){w.khatma++;w.next=1;showToast('🎉 مبارك','ختمت القرآن، تقبل الله منك.');}
-  wirdSave(w);
-}
-function wirdUndo(){const w=wirdGet();if(!w.prev)return;Object.assign(w,w.prev);w.prev=null;wirdSave(w);}
-function wirdOpen(){loadMushafPage(wirdGet().next);document.getElementById('mushafStatus').scrollIntoView({behavior:'smooth'});}
-function wirdFromCloud(w){if(w&&w.at>wirdGet().at){localStorage.setItem('wird',JSON.stringify(w));wirdShow();}}
-wirdShow();
 
 ;
 
@@ -1100,6 +1055,43 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(e => console.warn('SW', e)));
 }
 
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap');
+#ayahBox .mushaf-text{font-family:'Amiri Quran','Amiri',serif;font-size:2.1rem;line-height:2.8;color:#0b1f16;font-weight:400}
+#ayahBox .mushaf-verse.found{background:#f4dfa3;border-radius:6px}
+.avatar-btn{padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:50%}
+.avatar-top{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+#authModal .avatar{width:160px;height:160px}
+.file-hidden{position:absolute;width:1px;height:1px;opacity:0}
+.fg label.pick{color:#10261e;font-weight:700;font-size:1.05rem;display:block;text-align:center;cursor:pointer;margin:6px 0}
+.file-hidden:focus-visible+.pick{outline:3px solid var(--gold2)}
+#qResults .btn{display:block;width:100%;text-align:start;margin:6px 0;font-family:'Amiri',serif;font-size:1.25rem;line-height:2}
+</style>
+<script>
+let hTimer;function hSearchNow(){clearTimeout(hTimer);hTimer=setTimeout(()=>{curPage=1;fetchHadiths();},350);}
+async function goAyah(key){
+  const r=await fetch('https://api.alquran.cloud/v1/ayah/'+key+'/quran-uthmani');if(!r.ok)throw Error();
+  await loadMushafPage((await r.json()).data.page);
+  const el=document.querySelector('#ayahBox [data-k="'+key+'"]');if(el){el.classList.add('found');el.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+async function quranSearch(){
+  const box=document.getElementById('qResults'),q=normAr(document.getElementById('qSearch').value);box.textContent='';if(!q)return;
+  const fail=()=>{box.textContent='تعذر البحث الآن. تأكد من الإنترنت ومن رقم الآية.';};
+  const add=(text,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=text;b.onclick=()=>fn();box.appendChild(b);};
+  const key=q.match(/^(\d+)\s*:\s*(\d+)$/);
+  if(key){try{await goAyah(Number(key[1])+':'+Number(key[2]));}catch(e){fail();}return;}
+  const name=q.replace(/^سوره\s*/,'');
+  Array.from(document.getElementById('suraSel').options).filter(o=>o.value&&normAr(o.textContent).includes(name)).slice(0,5).forEach(o=>add('📖 '+o.textContent,()=>{box.textContent='';const s=document.getElementById('suraSel');s.value=o.value;s.dispatchEvent(new Event('change'));}));
+  if(q.length<3){if(!box.children.length)box.textContent='اكتب 3 حروف على الأقل.';return;}
+  try{
+    const r=await fetch('https://api.alquran.cloud/v1/search/'+encodeURIComponent(document.getElementById('qSearch').value.trim())+'/all/quran-simple-clean');
+    const found=r.ok?(await r.json()).data.matches:[];
+    found.slice(0,30).forEach(m=>add(m.text+' ('+m.surah.name+' '+m.numberInSurah+')',()=>goAyah(m.surah.number+':'+m.numberInSurah).catch(fail)));
+    if(!box.children.length)box.textContent='لا توجد نتائج.';
+  }catch(e){if(!box.children.length)fail();}
+}
+renderUser();
 </script>
 </body>
 </html>
