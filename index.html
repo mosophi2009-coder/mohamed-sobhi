@@ -939,7 +939,8 @@ async function loadPrayers(){
   const hardStop=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),7000));
   try{const win=await Promise.race([Promise.any(PRAYER_SOURCES.map(s=>fetchJSONWithin(s.url(),6000).then(j=>({s,res:s.parse(j)})))),hardStop]);got=win.res;src=win.s.name;}catch(e){got=null;}
   if(got){try{localStorage.setItem('prayerCache',JSON.stringify({day:cairoDay().iso,got}));}catch(e){}}
-  else{try{const c=JSON.parse(localStorage.getItem('prayerCache')||'null');if(c&&c.got){got=c.got;src='cache';}}catch(e){}}
+  else{try{const d=JSON.parse(localStorage.getItem('prayerMonths')||'{}')[cairoDay().dmy];if(d){got={times:d,zone:'Africa/Cairo',readable:cairoDay().iso,official:false};src='cache';}}catch(e){}}
+  if(!got){try{const c=JSON.parse(localStorage.getItem('prayerCache')||'null');if(c&&c.got){got=c.got;src='cache';}}catch(e){}}
   if(!got){prayerState=null;next.textContent='تعذر جلب المواقيت الآن. تأكد من الاتصال بالإنترنت وحدّث الصفحة.';document.getElementById('prayerGrid').innerHTML='';return;}
   const t=got.times;prayerState={times:t,zone:got.zone};
   document.getElementById('prayerPlace').textContent='القاهرة، مصر'+(got.official?' • الهيئة المصرية العامة للمساحة':(src==='cache'?' • آخر مواقيت محفوظة':' • مصدر بديل'));
@@ -1078,20 +1079,39 @@ async function goAyah(key){
 async function quranSearch(){
   const box=document.getElementById('qResults'),q=normAr(document.getElementById('qSearch').value);box.textContent='';if(!q)return;
   const fail=()=>{box.textContent='تعذر البحث الآن. تأكد من الإنترنت ومن رقم الآية.';};
-  const add=(text,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=text;b.onclick=()=>fn();box.appendChild(b);};
+  const group=title=>{const g=document.createElement('div');const h=document.createElement('h4');h.style.cssText='color:var(--gold);margin:12px 0 4px';h.textContent=title;g.append(h);g.hidden=true;box.append(g);return g;};
+  const surahBox=group('📖 السور'),ayahBox=group('📜 الآيات');
+  const add=(text,fn,to=surahBox)=>{to.hidden=false;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=text;b.onclick=()=>fn();to.appendChild(b);};
   const key=q.match(/^(\d+)\s*:\s*(\d+)$/);
   if(key){try{await goAyah(Number(key[1])+':'+Number(key[2]));}catch(e){fail();}return;}
   const name=q.replace(/^سوره\s*/,'');
-  Array.from(document.getElementById('suraSel').options).filter(o=>o.value&&normAr(o.textContent).includes(name)).slice(0,5).forEach(o=>add('📖 '+o.textContent,()=>{box.textContent='';const s=document.getElementById('suraSel');s.value=o.value;s.dispatchEvent(new Event('change'));}));
-  if(q.length<3){if(!box.children.length)box.textContent='اكتب 3 حروف على الأقل.';return;}
+  Array.from(document.getElementById('suraSel').options).filter(o=>o.value&&normAr(o.textContent).includes(name)).slice(0,5).forEach(o=>add(o.textContent,()=>{box.textContent='';const s=document.getElementById('suraSel');s.value=o.value;s.dispatchEvent(new Event('change'));}));
+  if(q.length<3){if(!box.querySelector('.btn'))box.textContent='اكتب 3 حروف على الأقل.';return;}
   try{
     const r=await fetch('https://api.alquran.cloud/v1/search/'+encodeURIComponent(document.getElementById('qSearch').value.trim())+'/all/quran-simple-clean');
     const found=r.ok?(await r.json()).data.matches:[];
-    found.slice(0,30).forEach(m=>add(m.text+' ('+m.surah.name+' '+m.numberInSurah+')',()=>goAyah(m.surah.number+':'+m.numberInSurah).catch(fail)));
-    if(!box.children.length)box.textContent='لا توجد نتائج.';
-  }catch(e){if(!box.children.length)fail();}
+    found.slice(0,30).forEach(m=>add(m.text+' ('+m.surah.name+' '+m.numberInSurah+')',()=>goAyah(m.surah.number+':'+m.numberInSurah).catch(fail),ayahBox));
+    if(!box.querySelector('.btn'))box.textContent='لا توجد نتائج.';
+  }catch(e){if(!box.querySelector('.btn'))fail();}
 }
 renderUser();
+</script>
+<script>
+// حفظ مواقيت الشهر الحالي والجاي عشان تظهر من غير نت
+async function saveMonths(){
+  const all={},[y,m]=cairoDay().iso.split('-').map(Number);
+  for(const [yy,mm] of [[y,m],m===12?[y+1,1]:[y,m+1]]){
+    const j=await fetchJSONWithin('https://api.aladhan.com/v1/calendar/'+yy+'/'+mm+'?latitude=30.0444&longitude=31.2357&method=5',15000);
+    j.data.forEach(d=>{all[d.date.gregorian.date]=pickTimings(d.timings);});
+  }
+  localStorage.setItem('prayerMonths',JSON.stringify(all));
+}
+saveMonths().catch(()=>{});
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='offline-ready'&&!localStorage.getItem('offlineSeen')){localStorage.setItem('offlineSeen','1');showToast('✅ جاهز','القرآن والأذكار بقوا متاحين من غير نت.');}});
+  navigator.serviceWorker.ready.then(r=>r.active.postMessage('prefetch'));
+}
+window.addEventListener('offline',()=>showToast('📴 مفيش نت','تقدر تقرا القرآن والأذكار وتشوف المواقيت المحفوظة.'));
 </script>
 </body>
 </html>
