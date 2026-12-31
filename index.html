@@ -1122,5 +1122,33 @@ document.getElementById('qSearch').addEventListener('input',e=>{
   document.querySelectorAll('#ayahBox .found').forEach(x=>x.classList.remove('found'));
 });
 </script>
+<dialog class="panel" id="offBox" aria-label="حالة الحفظ"><h3 style="color:var(--gold)">📥 الحفظ بدون نت</h3><div id="offText" style="white-space:pre-line;line-height:2"></div><button class="btn btn-gold" type="button" onclick="checkOffline()">🔄 احفظ وافحص تاني</button><button class="btn" type="button" onclick="this.closest('dialog').close()">إغلاق</button></dialog>
+<script>
+async function checkOffline(){
+  const out=document.getElementById('offText'),mark=x=>x?'✅':'❌';
+  const sw='serviceWorker' in navigator&&'caches' in window;
+  let lines=['الرابط: '+location.host,mark(sw)+' المتصفح بيدعم الحفظ'];
+  if(!sw){out.textContent=lines.concat('افتح الموقع من Chrome أو Safari.').join('\n');return;}
+  out.textContent='بفحص...';
+  try{
+    const reg=await navigator.serviceWorker.register('/sw.js');
+    await Promise.race([navigator.serviceWorker.ready,new Promise((_,no)=>setTimeout(()=>no(Error('ملف الحفظ لسه ما اشتغلش')),15000))]);
+    if(reg.active)reg.active.postMessage('prefetch');
+    const has=async u=>!!(await caches.match(u));
+    lines.push(mark(!!reg.active)+' ملف الحفظ شغال',
+      mark(await has(location.origin+'/'))+' صفحة الموقع محفوظة',
+      mark(await has('https://api.alquran.cloud/v1/quran/quran-uthmani'))+' القرآن محفوظ',
+      mark(await has('https://api.alquran.cloud/v1/quran/quran-simple-clean'))+' بحث الآيات محفوظ',
+      mark(!!localStorage.getItem('prayerMonths'))+' المواقيت محفوظة',
+      'لو فيه ❌ استنى دقيقة والنت شغال، واضغط الزر تاني.');
+  }catch(e){lines.push('❌ '+e.message);}
+  out.textContent=lines.join('\n');
+}
+(function(){
+  const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='📥 حالة الحفظ بدون نت';
+  b.onclick=()=>{document.getElementById('sideMenu').close();document.getElementById('offBox').showModal();checkOffline();};
+  document.getElementById('menuList').appendChild(b);
+})();
+</script>
 </body>
 </html>
