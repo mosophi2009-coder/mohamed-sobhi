@@ -1078,6 +1078,7 @@ async function goAyah(key){
 }
 async function quranSearch(){
   const box=document.getElementById('qResults'),q=normAr(document.getElementById('qSearch').value);box.textContent='';if(!q)return;
+  const typed=document.getElementById('qSearch').value;
   const fail=()=>{box.textContent='تعذر البحث الآن. تأكد من الإنترنت ومن رقم الآية.';};
   const group=title=>{const g=document.createElement('div');const h=document.createElement('h4');h.style.cssText='color:var(--gold);margin:12px 0 4px';h.textContent=title;g.append(h);g.hidden=true;box.append(g);return g;};
   const surahBox=group('📖 السور'),ayahBox=group('📜 الآيات');
@@ -1090,6 +1091,7 @@ async function quranSearch(){
   try{
     const r=await fetch('https://api.alquran.cloud/v1/search/'+encodeURIComponent(document.getElementById('qSearch').value.trim())+'/all/quran-simple-clean');
     const found=r.ok?(await r.json()).data.matches:[];
+    if(document.getElementById('qSearch').value!==typed)return;
     found.slice(0,30).forEach(m=>add(m.text+' ('+m.surah.name+' '+m.numberInSurah+')',()=>goAyah(m.surah.number+':'+m.numberInSurah).catch(fail),ayahBox));
     if(!box.querySelector('.btn'))box.textContent='لا توجد نتائج.';
   }catch(e){if(!box.querySelector('.btn'))fail();}
@@ -1112,6 +1114,13 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.ready.then(r=>r.active.postMessage('prefetch'));
 }
 window.addEventListener('offline',()=>showToast('📴 مفيش نت','تقدر تقرا القرآن والأذكار وتشوف المواقيت المحفوظة.'));
+</script>
+<script>
+document.getElementById('qSearch').addEventListener('input',e=>{
+  if(e.target.value.trim())return;
+  document.getElementById('qResults').textContent='';
+  document.querySelectorAll('#ayahBox .found').forEach(x=>x.classList.remove('found'));
+});
 </script>
 </body>
 </html>
