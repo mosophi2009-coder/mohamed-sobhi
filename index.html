@@ -189,6 +189,7 @@ nav.tabs .tab{font-size:.95rem!important;padding:8px 12px!important}
 }
 header{position:sticky!important;top:0;z-index:100;transition:transform .25s}
 header.hide{transform:translateY(-100%)}
+#sec-quran #suraSel{display:block;width:100%;max-width:280px;margin:8px auto!important;padding:6px 10px!important;font-size:.95rem!important;min-height:38px}
 </style>
   
 <script>
@@ -243,7 +244,7 @@ function setTopPhoto(btn,photo){const img=document.createElement('img');img.clas
      <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">ابحث من الخانة دي (أو اضغط بحث وهي فاضية لكل السور)، واضغط على أي آية لعرض التفسير الميسر فوراً</p>
      <div class="mushaf-toolbar"><input class="inp" id="qSearch" type="search" style="flex:1;min-width:200px" placeholder="🔍 سورة، كلمة، صفحة، أو 2:255" aria-label="بحث في المصحف" onkeydown="if(event.key==='Enter')quranSearch()"><button class="btn btn-gold" type="button" onclick="quranSearch()">بحث</button></div>
      <div id="qResults" aria-live="polite"></div>
-     <select hidden id="suraSel" onchange="loadSura(this.value)"><option value="">-- اختر السورة --</option></select>
+     <select id="suraSel" onchange="loadSura(this.value)"><option value="">-- اختر السورة --</option></select>
      <div class="mushaf-toolbar">
       <button class="btn" type="button" onclick="changeMushafPage(-1)"><span aria-hidden="true">❮</span> الصفحة السابقة</button><label hidden>صفحة <input class="inp" id="mushafPageNum" type="number" min="1" max="604" value="1" onchange="loadMushafPage(Number(this.value))"></label><button class="btn" type="button" onclick="changeMushafPage(1)">الصفحة التالية ❯</button>
      </div>
