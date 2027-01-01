@@ -240,12 +240,12 @@ function setTopPhoto(btn,photo){const img=document.createElement('img');img.clas
    <div id="sec-quran" class="sec" role="tabpanel">
     <div class="card">
      <h3 style="color:var(--gold);margin-bottom:8px">📖 المصحف الشريف والتفسير الميسر</h3>
-     <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">اختر السورة واضغط على أي آية لعرض التفسير الميسر فوراً</p>
-     <div class="mushaf-toolbar"><input class="inp" id="qSearch" type="search" style="flex:1;min-width:200px" placeholder="🔍 اسم سورة، أو كلمة من آية، أو 2:255" aria-label="بحث في المصحف" onkeydown="if(event.key==='Enter')quranSearch()"><button class="btn btn-gold" type="button" onclick="quranSearch()">بحث</button></div>
+     <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">ابحث من الخانة دي (أو اضغط بحث وهي فاضية لكل السور)، واضغط على أي آية لعرض التفسير الميسر فوراً</p>
+     <div class="mushaf-toolbar"><input class="inp" id="qSearch" type="search" style="flex:1;min-width:200px" placeholder="🔍 سورة، كلمة، صفحة، أو 2:255" aria-label="بحث في المصحف" onkeydown="if(event.key==='Enter')quranSearch()"><button class="btn btn-gold" type="button" onclick="quranSearch()">بحث</button></div>
      <div id="qResults" aria-live="polite"></div>
-     <select id="suraSel" onchange="loadSura(this.value)"><option value="">-- اختر السورة --</option></select>
+     <select hidden id="suraSel" onchange="loadSura(this.value)"><option value="">-- اختر السورة --</option></select>
      <div class="mushaf-toolbar">
-      <button class="btn" type="button" onclick="changeMushafPage(-1)"><span aria-hidden="true">❮</span> الصفحة السابقة</button><label>صفحة <input class="inp" id="mushafPageNum" type="number" min="1" max="604" value="1" onchange="loadMushafPage(Number(this.value))"></label><button class="btn" type="button" onclick="changeMushafPage(1)">الصفحة التالية ❯</button>
+      <button class="btn" type="button" onclick="changeMushafPage(-1)"><span aria-hidden="true">❮</span> الصفحة السابقة</button><label hidden>صفحة <input class="inp" id="mushafPageNum" type="number" min="1" max="604" value="1" onchange="loadMushafPage(Number(this.value))"></label><button class="btn" type="button" onclick="changeMushafPage(1)">الصفحة التالية ❯</button>
      </div>
      <div id="mushafStatus" class="small-note" style="text-align:center">اختر السورة لعرض صفحات المصحف</div>
      <div id="ayahBox" class="mushaf-page"></div>
@@ -1094,24 +1094,30 @@ async function goAyah(key){
   const el=document.querySelector('#ayahBox [data-k="'+key+'"]');if(el){el.classList.add('found');el.scrollIntoView({behavior:'smooth',block:'center'});}
 }
 async function quranSearch(){
-  const box=document.getElementById('qResults'),q=normAr(document.getElementById('qSearch').value);box.textContent='';if(!q)return;
-  const typed=document.getElementById('qSearch').value;
-  const fail=()=>{box.textContent='تعذر البحث الآن. تأكد من الإنترنت ومن رقم الآية.';};
-  const group=title=>{const g=document.createElement('div');const h=document.createElement('h4');h.style.cssText='color:var(--gold);margin:12px 0 4px';h.textContent=title;g.append(h);g.hidden=true;box.append(g);return g;};
-  const surahBox=group('📖 السور'),ayahBox=group('📜 الآيات');
-  const add=(text,fn,to=surahBox)=>{to.hidden=false;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=text;b.onclick=()=>fn();to.appendChild(b);};
+  const box=document.getElementById('qResults'),input=document.getElementById('qSearch'),sel=document.getElementById('suraSel');
+  const typed=input.value,q=normAr(typed);box.textContent='';
+  const group=title=>{const g=document.createElement('details');g.open=true;g.hidden=true;const h=document.createElement('summary');h.style.cssText='color:var(--gold);font-weight:700;margin:12px 0 4px;cursor:pointer';g.append(h);g.dataset.t=title;box.append(g);return g;};
+  const pageBox=group('📄 الصفحة'),surahBox=group('📖 السور'),ayahBox=group('📜 الآيات'),tafBox=group('📚 التفسير الميسر');
+  const msg=document.createElement('div');msg.className='small-note';box.append(msg);
+  const add=(text,fn,to)=>{to.hidden=false;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=text;b.onclick=()=>fn();to.appendChild(b);to.firstChild.textContent=to.dataset.t+' ('+(to.children.length-1)+')';};
+  const fail=()=>{msg.textContent='تعذر البحث الآن. تأكد من الإنترنت ومن رقم الآية.';};
+  const openSura=o=>{box.textContent='';sel.value=o.value;sel.dispatchEvent(new Event('change'));};
+  const suras=Array.from(sel.options).filter(o=>o.value);
+  if(!q){suras.forEach(o=>add(o.textContent,()=>openSura(o),surahBox));return;}
   const key=q.match(/^(\d+)\s*:\s*(\d+)$/);
   if(key){try{await goAyah(Number(key[1])+':'+Number(key[2]));}catch(e){fail();}return;}
+  if(/^\d+$/.test(q)){const n=Number(q);if(n>=1&&n<=604)add('افتح صفحة '+n,()=>{box.textContent='';loadMushafPage(n);},pageBox);else msg.textContent='رقم الصفحة من 1 إلى 604.';return;}
   const name=q.replace(/^سوره\s*/,'');
-  Array.from(document.getElementById('suraSel').options).filter(o=>o.value&&normAr(o.textContent).includes(name)).slice(0,5).forEach(o=>add(o.textContent,()=>{box.textContent='';const s=document.getElementById('suraSel');s.value=o.value;s.dispatchEvent(new Event('change'));}));
-  if(q.length<3){if(!box.querySelector('.btn'))box.textContent='اكتب 3 حروف على الأقل.';return;}
-  try{
-    const r=await fetch('https://api.alquran.cloud/v1/search/'+encodeURIComponent(document.getElementById('qSearch').value.trim())+'/all/quran-simple-clean');
-    const found=r.ok?(await r.json()).data.matches:[];
-    if(document.getElementById('qSearch').value!==typed)return;
-    found.slice(0,30).forEach(m=>add(m.text+' ('+m.surah.name+' '+m.numberInSurah+')',()=>goAyah(m.surah.number+':'+m.numberInSurah).catch(fail),ayahBox));
-    if(!box.querySelector('.btn'))box.textContent='لا توجد نتائج.';
-  }catch(e){if(!box.querySelector('.btn'))fail();}
+  suras.filter(o=>normAr(o.textContent).includes(name)).forEach(o=>add(o.textContent,()=>openSura(o),surahBox));
+  if(q.length<3){if(!box.querySelector('.btn'))msg.textContent='اكتب 3 حروف على الأقل.';return;}
+  msg.textContent='بيبحث...';
+  const search=async ed=>{const r=await fetch('https://api.alquran.cloud/v1/search/'+encodeURIComponent(typed.trim())+'/all/'+ed);if(r.status===404)return[];if(!r.ok)throw Error();return (await r.json()).data.matches;};
+  const [a,t]=await Promise.allSettled([search('quran-simple-clean'),navigator.onLine?search('ar.muyassar'):Promise.resolve([])]);
+  if(input.value!==typed||!msg.isConnected)return;
+  msg.textContent='';
+  const show=(res,to)=>{if(res.status==='fulfilled')res.value.slice(0,30).forEach(m=>add(m.text+' ('+m.surah.name+' '+m.numberInSurah+')',()=>goAyah(m.surah.number+':'+m.numberInSurah).catch(fail),to));};
+  show(a,ayahBox);show(t,tafBox);
+  if(a.status==='rejected')fail();else if(!box.querySelector('.btn'))msg.textContent='لا توجد نتائج.';
 }
 renderUser();
 </script>
